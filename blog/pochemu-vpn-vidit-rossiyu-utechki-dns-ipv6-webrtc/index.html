@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Почему Claude, Gemini и ChatGPT видят Россию под VPN: утечки DNS, IPv6 и WebRTC - Блог Raven VPN</title>
+  <meta name="description" content="Почему Claude, Gemini и ChatGPT определяют Россию с включённым VPN: утечки IPv6, DNS, WebRTC, ошибки сплит-туннелинга и привязка аккаунта. Проверка за минуту и настройки под Android, iOS, Windows и OpenWrt.">
+  <link rel="canonical" href="https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">
+  <link rel="alternate" hreflang="ru" href="https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">
+    <link rel="alternate" hreflang="x-default" href="https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Raven VPN">
+  <meta property="og:title" content="Почему Claude, Gemini и ChatGPT видят Россию под VPN: утечки DNS, IPv6 и WebRTC - Блог Raven VPN">
+  <meta property="og:description" content="Почему Claude, Gemini и ChatGPT определяют Россию с включённым VPN: утечки IPv6, DNS, WebRTC, ошибки сплит-туннелинга и привязка аккаунта. Проверка за минуту и настройки под Android, iOS, Windows и OpenWrt.">
+  <meta property="og:url" content="https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:modified_time" content="2026-12-04">
+  <meta property="og:image" content="https://ravenvpn.site/assets/img/og-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raven VPN - работает даже при белых списках">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Почему Claude, Gemini и ChatGPT видят Россию под VPN: утечки DNS, IPv6 и WebRTC - Блог Raven VPN">
+  <meta name="twitter:description" content="Почему Claude, Gemini и ChatGPT определяют Россию с включённым VPN: утечки IPv6, DNS, WebRTC, ошибки сплит-туннелинга и привязка аккаунта. Проверка за минуту и настройки под Android, iOS, Windows и OpenWrt.">
+  <meta name="twitter:image" content="https://ravenvpn.site/assets/img/og-ru.png">
+  <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-raven.png" sizes="180x180">
+  <link rel="preload" href="../../assets/fonts/golos-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { const t = localStorage.getItem("raven-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+  try { if (window.WebGLRenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches && (navigator.hardwareConcurrency || 8) > 2 && (navigator.deviceMemory || 8) > 2) document.documentElement.classList.add("key-pending"); } catch {}</script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=fee4e5cffbc4">
+  <script async src="https://raven-service.online/site.js" data-website-id="527be0be-9705-421a-beeb-8a3799fa188c" data-domains="ravenvpn.site,www.ravenvpn.site"></script>
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Raven VPN",
+    "url": "https://ravenvpn.site",
+    "logo": "https://ravenvpn.site/assets/img/logo-transparent.webp",
+    "sameAs": [
+      "https://t.me/TheRavenVPN",
+      "https://t.me/RavenVPNReviews",
+      "https://www.youtube.com/@TheRavenVPN"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Raven VPN",
+    "url": "https://ravenvpn.site",
+    "inLanguage": "ru"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Почему Claude, Gemini и ChatGPT видят Россию даже с включённым VPN",
+    "description": "Почему Claude, Gemini и ChatGPT определяют Россию с включённым VPN: утечки IPv6, DNS, WebRTC, ошибки сплит-туннелинга и привязка аккаунта. Проверка за минуту и настройки под Android, iOS, Windows и OpenWrt.",
+    "url": "https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://ravenvpn.site/blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/"
+    },
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "inLanguage": "ru",
+    "image": "https://ravenvpn.site/assets/img/og-ru.png",
+    "author": {
+      "@type": "Organization",
+      "name": "Raven VPN",
+      "url": "https://ravenvpn.site"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Raven VPN",
+      "url": "https://ravenvpn.site",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ravenvpn.site/assets/img/logo-transparent.webp"
+      }
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Нужно ли ставить расширение от утечки WebRTC, если VPN работает в режиме TUN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Обычно нет. В режиме TUN весь трафик, включая UDP-запросы WebRTC, проходит через виртуальный сетевой интерфейс VPN, так что внешний адрес провайдера не светится. Расширения нужны скорее при работе через браузерный прокси, а при TUN лишний плагин только добавляет уникальность отпечатку браузера."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Если отключить IPv6 в Windows или на роутере, российские сайты и банки продолжат работать?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да. В домашних и мобильных сетях в России сайты, банки и Госуслуги полностью работают по IPv4. Отключение IPv6 на сетевом адаптере или роутере убирает утечку мимо IPv4-туннеля и на доступ к обычным ресурсам не влияет."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Влияют ли язык системы и часовой пояс на блокировку Claude, Gemini и ChatGPT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Сами по себе - нет: сервисы не закрывают доступ только из-за русского интерфейса или московского времени. Но если одновременно скачет страна IP и выглядят подозрительно куки, несовпадение часового пояса может стать дополнительным фактором для проверки антифрода."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему на телефоне в браузере под VPN всё открывается, а в приложении - ошибка региона?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Мобильные приложения видят больше сигналов, чем браузер: регион магазина (Google Play или App Store), данные SIM-карты и кэшированные сокеты, открытые до включения VPN. Закройте приложение полностью, проверьте, не добавлено ли оно (или Google Play Services) в исключения VPN, и запустите заново уже при активном подключении."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Поможет ли смена страны сервера, если сервис уже написал «Not available in your country»?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Только если проблема была в самом IP сервера или региональном ограничении конкретной страны. Если течёт IPv6, DNS или браузер запомнил отказ в куках, смена локации не поможет - а частые переключения между странами за один вечер могут вызвать дополнительную проверку аккаунта."
+        }
+      }
+    ]
+  }
+]</script>
+  <script defer src="../../assets/js/site.js?v=e27fb6d086d9"></script>
+  <script defer src="../../assets/js/source-label.js?v=f230d7b03e04"></script>
+  <script defer src="../../assets/js/cabinet-entry.js?v=3958d19615b5"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2"/><path d="M14 10h4"/><path d="M14 14h3"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M10 2h4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 15c1.6.6 2.7 2.2 3 5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><path d="M12 17v5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 54 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M26 11.2 22.6 7.6a4.8 4.8 0 0 1 6.8 0zM20.4 5.4a8 8 0 0 1 11.2 0l-1.4 1.4a6 6 0 0 0-8.4 0z"/><rect x="36" y="1.5" width="15" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="37.6" y="3.1" width="10" height="5.8" rx="1.2"/><rect x="51.8" y="4.3" width="1.4" height="3.4" rx=".7"/></symbol>
+</svg>
+
+  <header class="site-header"><div class="wrap header-row">
+    <a class="brand" href="../../" aria-label="Raven VPN"><img src="../../assets/img/logo-transparent.webp" width="40" height="40" alt=""><span>Raven VPN</span></a>
+    <button class="menu-button theme-toggle" type="button" aria-label="Меню" aria-controls="main-navigation" aria-expanded="false" data-menu-button><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+    <nav class="nav" id="main-navigation" data-nav-links aria-label="Разделы">
+      <a href="../../pricing/">Тарифы</a><a href="../../setup/">Подключение</a><a href="../../faq/">FAQ</a><a href="../../blog/">Блог</a><a href="../../support/">Поддержка</a>
+    </nav>
+    <div class="header-actions">
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-quiet btn-small" id="cabinet-entry" href="/app/" data-api="https://api.ravenvpn.site/api/app/v1" data-session-label="Кабинет">Войти</a>
+      <a class="btn btn-quiet btn-small header-bot" href="https://t.me/GetRavenBot?start=ru_header" aria-label="Открыть бота" data-umami-event="hero_cta_click"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg><span>Открыть бота</span></a>
+    </div>
+  </div></header>
+  <main id="main">
+    <section class="page-hero blog-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="breadcrumbs">
+          <a href="../../">Raven VPN</a><span>/</span><a href="../../blog/">Блог</a><span>/</span><span>Утечки под VPN: DNS, IPv6 и WebRTC</span>
+        </nav>
+        <span class="blog-badge">Утечки VPN</span>
+        <h1>Почему Claude, Gemini и ChatGPT видят Россию даже с включённым VPN</h1>
+        <p class="lead">Сайт проверки IP показывает Европу и YouTube открывается, а Claude, Gemini или ChatGPT выдают «Not available in your country». Ниже - как за минуту найти, через что именно утекает Россия, и закрыть это на Android, iPhone, Windows и роутере.</p>
+        <div class="blog-meta"><span>Опубликовано <time datetime="2026-12-04">4 декабря 2026</time></span><span aria-hidden="true">·</span><span>7 мин чтения</span></div>
+      </div>
+    </section>
+    <section class="section blog-section">
+      <div class="wrap blog-layout">
+        <aside class="blog-toc-wrap">
+          <nav class="blog-toc" aria-label="Содержание">
+            <p class="blog-toc-title">Содержание</p>
+            <ol>
+              <li><a href="#five-leak-channels">Через что сервисы видят Россию, если IP уже зарубежный</a></li>
+              <li><a href="#one-minute-leak-check">Как за минуту найти причину</a></li>
+              <li><a href="#setup-by-platform">Что поправить на вашем устройстве</a></li>
+              <li><a href="#cache-quic-and-account">Когда тесты чистые, но сервис всё равно не пускает</a></li>
+              <li><a href="#ready-routing-in-raven">Как не собирать списки доменов вручную</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <article class="blog-article">
+          <div class="blog-body">
+            <section id="five-leak-channels">
+              <h2>Через что сервисы видят Россию, если IP уже зарубежный</h2>
+              <p>Когда в браузере всплывает <em>«Not available in your country»</em>, <em>«Something went wrong»</em> или бесконечная проверка Cloudflare, первое желание - поменять страну сервера. Но если часть трафика уходит мимо туннеля с вашего устройства, перебор десяти серверов ничего не даст.</p>
+<p>Anthropic, Google, OpenAI и Cloudflare смотрят не на один IPv4. Достаточно одного бокового запроса с российского адреса, чтобы сессию привязали к РФ. Чаще всего утечка идёт по одному из пяти каналов:</p>
+<div class="table-wrap" role="region" aria-label="5 каналов утечки местоположения под VPN" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Канал утечки</th>
+        <th scope="col">Как сервис видит Россию</th>
+        <th scope="col">Где встречается чаще всего</th>
+        <th scope="col">Чем закрывается</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1. IPv6 мимо туннеля</th>
+        <td>Туннель заворачивает только IPv4, а провайдер даёт реальный IPv6. Браузер и сервисы Google идут по IPv6 напрямую.</td>
+        <td>4G/LTE с dual-stack, домашние роутеры OpenWrt/Keenetic, Windows с активным TCP/IPv6.</td>
+        <td>Перехватывать или блокировать IPv6 в клиенте (TUN), либо отключить IPv6 на адаптере или роутере.</td>
+      </tr>
+      <tr>
+        <th scope="row">2. DNS-утечка</th>
+        <td>Имена доменов резолвятся через DNS российского провайдера или сторонний DoH мимо VPN - виден конфликт региона DNS и IP.</td>
+        <td>Роутер без перехвата порта 53, ручной «Частный DNS» на Android, сторонний DoH в Chrome/Firefox.</td>
+        <td>Отправлять DNS внутрь туннеля, отключить сторонний DoH в браузере и ручной «Частный DNS».</td>
+      </tr>
+      <tr>
+        <th scope="row">3. WebRTC</th>
+        <td>Механизм звонков в браузере опрашивает STUN-серверы в обход HTTP-прокси и отдаёт внешний IP провайдера.</td>
+        <td>Браузерные VPN-расширения и режим «Системный прокси» на Windows или macOS.</td>
+        <td>Перевести клиент в режим TUN; при необходимости ограничить WebRTC в браузере.</td>
+      </tr>
+      <tr>
+        <th scope="row">4. Дыры сплит-туннелинга</th>
+        <td>Слишком широкое правило «напрямую» или System Proxy пускает мимо VPN системные службы, десктопные клиенты и домены API/авторизации.</td>
+        <td>Ручные списки на ПК и роутере, добавление браузера или Google-сервисов в исключения Android.</td>
+        <td>Напрямую только РФ-банки, Госуслуги и <code>.ru</code>; браузеры и ИИ-домены - в туннель плюс TUN.</td>
+      </tr>
+      <tr>
+        <th scope="row">5. Кэш, QUIC и регион аккаунта</th>
+        <td>Сеть уже чистая, но остались старые куки с отказом, открытые до VPN сокеты QUIC или страна «Россия» в профиле Google/Apple.</td>
+        <td>Вход в основном браузере после открытия без VPN; старый RU-аккаунт Google или Apple ID.</td>
+        <td>Тест в чистом профиле, сброс кук сайта, запуск приложения после VPN; учёт ограничений аккаунта.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            </section>
+            <section id="one-minute-leak-check">
+              <h2>Как за минуту найти причину</h2>
+              <p>Включите VPN и откройте четыре проверки в том же браузере, где не пускает ИИ-сервис:</p>
+<ol>
+  <li><strong>IPv4 и IPv6 раздельно.</strong> Зайдите на <code>ipleak.net</code> (или <code>browserleaks.com/ip</code>) и на <code>test-ipv6.com</code>. Смотрите обе строки: бывает, IPv4 показывает Германию, а ниже в IPv6 светится ваш российский провайдер. Если вместо города сервера указан зарубежный узел сети доставки контента, это нормально - проблема именно в появлении России или адреса вашего оператора.</li>
+  <li><strong>DNS.</strong> На <code>dnsleaktest.com</code> запустите <em>Extended test</em> (или откройте <code>browserleaks.com/dns</code>). В списке не должно быть серверов вашего провайдера или сотового оператора.</li>
+  <li><strong>WebRTC.</strong> На <code>browserleaks.com/webrtc</code> проверьте строку <em>Public IP Address</em>. Реального внешнего IP провайдера там быть не должно. Внутренние адреса вроде <code>192.168.x.x</code> или <code>*.local</code> страну не выдают.</li>
+  <li><strong>Чистый профиль без входа.</strong> Если первые три теста чистые, создайте новый профиль Chrome/Firefox (или полностью закройте браузер и откройте приватное окно) и зайдите на <code>claude.ai</code>, <code>chatgpt.com</code> или <code>gemini.google.com</code>, не логинясь в старый аккаунт. Стартовая страница открылась без ошибки региона? Значит, туннель в порядке, а мешают куки основного профиля или сам аккаунт.</li>
+</ol>
+            </section>
+            <section id="setup-by-platform">
+              <h2>Что поправить на вашем устройстве</h2>
+              <h3>Android</h3>
+<p>Не добавляйте в исключения (app bypass) браузер, приложение Google и сервисы Google Play - иначе мобильный Gemini и вход через Google пойдут напрямую. В исключениях лучше оставлять только российские банки, Госуслуги и локальные сервисы.</p>
+<ul>
+  <li>Откройте «Настройки» - «Сеть и интернет» (на Samsung: «Подключения» - «Другие настройки») - «Частный DNS» и выберите «Авто» или «Отключён». Прописанный вручную сторонний DNS часто ломает маршрутизацию на сотовых сетях - подробнее об этом в статье <a href="../../blog/pochemu-vpn-ne-rabotaet-na-mobilnom-internete/">«На Wi-Fi VPN работает, а на мобильном интернете нет»</a>.</li>
+  <li>Обновите Happ или Incy: свежие версии перехватывают IPv6 через системный VPN-интерфейс. Если на 4G сайт <code>test-ipv6.com</code> всё равно видит оператора, проверьте, не включён ли обход IPv6 в клиенте (базовая настройка - в <a href="../../blog/nastrojka-happ-android-belye-spiski/">гайде по Happ на Android</a>), либо в настройках APN переключите протокол с <code>IPv4/IPv6</code> на <code>IPv4</code>.</li>
+</ul>
+<h3>iPhone и iPad</h3>
+<p>На iOS приложения нельзя исключать по пакету, поэтому Happ и Incy делят трафик по доменам. Проблемы чаще всего создают встроенные функции Apple:</p>
+<ul>
+  <li>в «Настройки» - iCloud отключите «Частный узел» (Private Relay), чтобы Safari не гнал трафик через реле Apple поверх VPN;</li>
+  <li>в «Настройки» - «Основные» - «VPN и управление устройством» оставьте один активный VPN-профиль без параллельного DNS-блокировщика;</li>
+  <li>внизу раздела «Сотовая связь» выключите «Помощь Wi-Fi», чтобы телефон при слабом сигнале не подмешивал пакеты через 4G. Остальные нюансы iOS разобраны в статье <a href="../../blog/vpn-na-iphone-belye-spiski-ios/">«VPN на iPhone при белых списках»</a>.</li>
+</ul>
+<h3>Windows</h3>
+<p>Главная причина утечек на ПК - режим «Системный прокси». Через него мимо VPN уходят WebRTC, UDP и десктопные приложения вроде ChatGPT Desktop или Claude Desktop. В Happ, Incy и FlClashX запускайте клиент от администратора и включайте <strong>TUN</strong> (разбор драйверов и конфликтов - в статье <a href="../../blog/vpn-dlya-windows-razdacha-belye-spiski/">«VPN для Windows»</a>).</p>
+<p>После перехода на TUN проверьте ещё три пункта:</p>
+<ul>
+  <li>если <code>test-ipv6.com</code> всё ещё показывает адрес провайдера, проверьте параметры IPv6 в клиенте или снимите галочку <code>IP версии 6 (TCP/IPv6)</code> в свойствах сетевого адаптера Windows;</li>
+  <li>в Chrome, Edge и Brave зайдите в «Безопасность» - «Использовать безопасный DNS»: если там вручную задан сторонний сервер, верните «С текущим поставщиком услуг» или выключите DoH, чтобы запросы шли через DNS туннеля;</li>
+  <li>при желании ограничить WebRTC на уровне браузера: в Firefox задайте <code>media.peerconnection.ice.default_address_only = true</code> в <code>about:config</code> (или <code>media.peerconnection.enabled = false</code>, если не звоните в браузере), в Brave выберите политику <em>Disable non-proxied UDP</em>.</li>
+</ul>
+<h3>Роутер OpenWrt + podkop</h3>
+<p>На роутере с выборочной маршрутизацией ИИ-сервисы ломают три вещи: неполные списки доменов, браузерный DoH и IPv6 в домашней сети. Одного <code>chatgpt.com</code> или <code>claude.ai</code> мало - авторизация и статика сидят на <code>openai.com</code>, <code>oaistatic.com</code>, <code>oaiusercontent.com</code>, <code>anthropic.com</code>, <code>aistudio.google.com</code>, <code>googleapis.com</code>. В <code>podkop</code> лучше подключать готовые списки категорий ИИ, на ПК и телефонах отключить сторонний DoH, чтобы роутер перехватывал DNS, и проверить, не уходит ли IPv6 мимо туннеля. Подробная настройка роутера есть в статье <a href="../../blog/vpn-na-router-openwrt-podkop-smart-tv/">«VPN на роутер (OpenWrt + podkop) и Smart TV»</a>.</p>
+            </section>
+            <section id="cache-quic-and-account">
+              <h2>Когда тесты чистые, но сервис всё равно не пускает</h2>
+              <p>Если вы хотя бы раз зашли на <code>claude.ai</code>, <code>chatgpt.com</code> или <code>gemini.google.com</code> без VPN, браузер уже сохранил отказ в куках, <code>localStorage</code> и токене Cloudflare. Смена сервера в той же вкладке это не сбрасывает. Проще всего завести отдельный профиль браузера только под зарубежные сервисы и открывать его исключительно с включённым VPN - или каждый раз чистить данные сайта и перезапускать браузер.</p>
+<p>Та же история с мобильными приложениями и открытыми вкладками: браузеры держат долгие UDP-соединения QUIC (HTTP/3). Если включить VPN поверх уже открытого приложения, часть запросов продолжит идти по старому прямому сокету. Сначала включайте VPN, потом запускайте приложение (на телефоне предварительно смахните его из недавних).</p>
+<p>И последнее: VPN меняет сетевой маршрут, но не переписывает учётную запись. Google и Gemini смотрят на страну платёжного профиля Google Pay, регион Google Play и SIM-карту; Anthropic и OpenAI дополнительно проверяют репутацию IP, историю номера телефона и карт (поэтому массовые бесплатные VPN часто режет антифрод ещё на входе). Старайтесь также не прыгать между Германией, США и Нидерландами за один час - частая смена стран в одной учётке выглядит как угон аккаунта.</p>
+            </section>
+            <section id="ready-routing-in-raven">
+              <h2>Как не собирать списки доменов вручную</h2>
+              <p>Ручной сплит-туннелинг неудобен тем, что списки приходится постоянно чинить после переезда поддоменов у банков и ИИ-сервисов. В Raven VPN управляемые правила уже собраны и обновляются сами: в Happ и Incy (Android, iPhone, Windows, macOS, Linux) со страницы подключения подтягивается режим «Расширенный список российских сайтов», в <a href="../../android/">приложении для Android</a> и <a href="../../windows/">приложении для Windows</a> системный туннель (TUN) и российские исключения включены сразу, а для OpenWrt есть готовая карточка «Роутер / podkop».</p>
+<p>Проверить чистоту маршрута и работу нужных сервисов на своих устройствах можно до оплаты - через <a href="https://t.me/GetRavenBot?start=seo_pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc">бота @GetRavenBot</a> или без Telegram в <a href="../../app/">веб-кабинете</a>. Условия и <a href="../../pricing/">тарифы</a> открыты на сайте, схема подключения - на <a href="../../setup/">странице настройки</a>.</p>
+            </section>
+          </div>
+          <aside class="blog-cta" aria-labelledby="blog-cta-title">
+            <div class="blog-cta-copy">
+              <h2 id="blog-cta-title">Проверить чистый маршрут на своих устройствах</h2>
+              <p>Пробный период Про на 3 дня: 30 ГБ обычного VPN, 2 ГБ для белых списков, до 50 Мбит/⁠с и до 6 устройств. Бесплатно в Telegram или за 15 ₽ в веб-кабинете.</p>
+            </div>
+            <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=seo_pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc" data-umami-event="blog_cta_click" data-umami-event-slug="pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc"><svg class="icon"><use href="#i-send"/></svg>Попробовать 3 дня бесплатно</a>
+          </aside>
+          <p class="blog-back"><a class="text-link" href="../../blog/"><svg class="icon"><use href="#i-back"/></svg>Все статьи блога</a></p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="faq" aria-labelledby="article-faq-title">
+      <div class="wrap faq-grid">
+        <div>
+          <h2 class="h2" id="article-faq-title">Частые вопросы</h2>
+          <p>Больше ответов - <a href="../../faq/">на странице FAQ</a>.</p>
+        </div>
+
+      <div class="faq-list">
+
+        <details class="faq-item" data-umami-event="faq_open">
+          <summary><span>Нужно ли ставить расширение от утечки WebRTC, если VPN работает в режиме TUN?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Обычно нет. В режиме TUN весь трафик, включая UDP-запросы WebRTC, проходит через виртуальный сетевой интерфейс VPN, так что внешний адрес провайдера не светится. Расширения нужны скорее при работе через браузерный прокси, а при TUN лишний плагин только добавляет уникальность отпечатку браузера.</p>
+        </details>
+        <details class="faq-item" data-umami-event="faq_open">
+          <summary><span>Если отключить IPv6 в Windows или на роутере, российские сайты и банки продолжат работать?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Да. В домашних и мобильных сетях в России сайты, банки и Госуслуги полностью работают по IPv4. Отключение IPv6 на сетевом адаптере или роутере убирает утечку мимо IPv4-туннеля и на доступ к обычным ресурсам не влияет.</p>
+        </details>
+        <details class="faq-item" data-umami-event="faq_open">
+          <summary><span>Влияют ли язык системы и часовой пояс на блокировку Claude, Gemini и ChatGPT?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Сами по себе - нет: сервисы не закрывают доступ только из-за русского интерфейса или московского времени. Но если одновременно скачет страна IP и выглядят подозрительно куки, несовпадение часового пояса может стать дополнительным фактором для проверки антифрода.</p>
+        </details>
+        <details class="faq-item" data-umami-event="faq_open">
+          <summary><span>Почему на телефоне в браузере под VPN всё открывается, а в приложении - ошибка региона?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Мобильные приложения видят больше сигналов, чем браузер: регион магазина (Google Play или App Store), данные SIM-карты и кэшированные сокеты, открытые до включения VPN. Закройте приложение полностью, проверьте, не добавлено ли оно (или Google Play Services) в исключения VPN, и запустите заново уже при активном подключении.</p>
+        </details>
+        <details class="faq-item" data-umami-event="faq_open">
+          <summary><span>Поможет ли смена страны сервера, если сервис уже написал «Not available in your country»?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Только если проблема была в самом IP сервера или региональном ограничении конкретной страны. Если течёт IPv6, DNS или браузер запомнил отказ в куках, смена локации не поможет - а частые переключения между странами за один вечер могут вызвать дополнительную проверку аккаунта.</p>
+        </details>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid">
+    <div class="footer-brand"><a class="brand" href="../../"><img src="../../assets/img/logo-transparent.webp" width="40" height="40" alt=""><span>Raven VPN</span></a><p>VPN, который работает даже при белых списках.</p></div>
+    <div class="footer-group"><h3>Продукт</h3><ul><li><a href="../../pricing/">Тарифы</a></li><li><a href="../../setup/">Настройка</a></li><li><a href="../../how-it-works/">Как это работает</a></li></ul></div><div class="footer-group"><h3>Помощь</h3><ul><li><a href="../../support/">Поддержка</a></li><li><a href="../../faq/">FAQ</a></li><li><a href="../../blog/">Блог</a></li></ul></div><div class="footer-group"><h3>Документы</h3><ul><li><a href="../../privacy/" data-umami-event="legal_click">Конфиденциальность</a></li><li><a href="../../terms/" data-umami-event="legal_click">Условия и правила</a></li></ul></div><div class="footer-group"><h3>Сообщество</h3><ul><li><a href="https://t.me/TheRavenVPN">Канал</a></li><li><a href="https://t.me/RavenVPNReviews">Отзывы</a></li><li><a href="https://www.youtube.com/@TheRavenVPN">YouTube</a></li></ul></div>
+  </div><p class="footer-bottom">© 2026 Raven VPN</p></div></footer>
+
+</body>
+</html>
