@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>VPN на роутер OpenWrt + podkop и Smart TV (LG, Samsung, Android TV) - Блог Raven VPN</title>
-  <meta name="description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop к Raven VPN через URLTest, избежать проблем с DNS и IPv6 и проверить совместимость Keenetic / Netcraze.">
+  <meta name="description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop с движком podkop-engine через URLTest, убрать проблемы с DNS и IPv6 и проверить Keenetic / Netcraze.">
   <link rel="canonical" href="https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/">
   <link rel="alternate" hreflang="ru" href="https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/">
     <link rel="alternate" hreflang="x-default" href="https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Raven VPN">
   <meta property="og:title" content="VPN на роутер OpenWrt + podkop и Smart TV (LG, Samsung, Android TV) - Блог Raven VPN">
-  <meta property="og:description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop к Raven VPN через URLTest, избежать проблем с DNS и IPv6 и проверить совместимость Keenetic / Netcraze.">
+  <meta property="og:description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop с движком podkop-engine через URLTest, убрать проблемы с DNS и IPv6 и проверить Keenetic / Netcraze.">
   <meta property="og:url" content="https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/">
   <meta property="og:locale" content="ru_RU">
   <meta property="article:published_time" content="2026-11-25">
-  <meta property="article:modified_time" content="2026-11-25">
+  <meta property="article:modified_time" content="2026-12-14">
   <meta property="og:image" content="https://ravenvpn.site/assets/img/og-ru.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Raven VPN - работает даже при белых списках">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VPN на роутер OpenWrt + podkop и Smart TV (LG, Samsung, Android TV) - Блог Raven VPN">
-  <meta name="twitter:description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop к Raven VPN через URLTest, избежать проблем с DNS и IPv6 и проверить совместимость Keenetic / Netcraze.">
+  <meta name="twitter:description" content="Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop с движком podkop-engine через URLTest, убрать проблемы с DNS и IPv6 и проверить Keenetic / Netcraze.">
   <meta name="twitter:image" content="https://ravenvpn.site/assets/img/og-ru.png">
   <link rel="icon" href="../../assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../../assets/img/favicon-96.png" type="image/png" sizes="96x96">
@@ -57,14 +57,14 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "VPN на роутер (OpenWrt + podkop) и Smart TV: как настроить домашнюю сеть и YouTube на телевизоре",
-    "description": "Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop к Raven VPN через URLTest, избежать проблем с DNS и IPv6 и проверить совместимость Keenetic / Netcraze.",
+    "description": "Практический гайд под домашнюю сеть: как вернуть YouTube на телевизор (Android TV, LG webOS, Samsung Tizen, Hisense), как подключить роутер OpenWrt + podkop с движком podkop-engine через URLTest, убрать проблемы с DNS и IPv6 и проверить Keenetic / Netcraze.",
     "url": "https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://ravenvpn.site/blog/vpn-na-router-openwrt-podkop-smart-tv/"
     },
     "datePublished": "2026-11-25",
-    "dateModified": "2026-11-25",
+    "dateModified": "2026-12-14",
     "inLanguage": "ru",
     "image": "https://ravenvpn.site/assets/img/og-ru.png",
     "author": {
@@ -88,50 +88,42 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Сколько мест в подписке занимает роутер и сколько телевизоров за ним может работать?",
+        "name": "Если на роутере уже стоял podkop со стандартным sing-box, нужно ли переустанавливать OpenWrt с нуля?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Роутер (OpenWrt + podkop) занимает ровно одно место в разделе «Устройства» - наравне с телефоном или компьютером. Все домашние устройства за роутером (телевизоры, приставки, ноутбуки, телефоны) работают через него и делят общий месячный пакет трафика и потолок скорости вашего тарифа."
+          "text": "Нет, перепрошивать роутер не требуется. Достаточно обновить podkop и переключить его движок на podkop-engine по инструкции на podkop.net, сохранив настроенные секции маршрутизации и списки доменов."
         }
       },
       {
         "@type": "Question",
-        "name": "Работает ли режим «Белые списки» на роутере OpenWrt + podkop?",
+        "name": "Снизится ли скорость российских сайтов, торрентов и онлайн-игр после настройки VPN на роутере?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Нет. Карточка «Роутер / podkop» выдаёт только маршруты обычного VPN (для домашнего проводного интернета). Режим «Белые списки» предназначен для мобильных сетей и работает в приложениях на Android, iPhone и ПК."
+          "text": "При точечной маршрутизации в podkop в туннель уходят только выбранные вами списки (например, YouTube и нужные зарубежные сайты). Весь остальной трафик - Кинопоиск, банки, локальное IPTV и торренты - идёт напрямую через провайдера на полной скорости канала и не тратит квоту подписки."
         }
       },
       {
         "@type": "Question",
-        "name": "Какой тариф Raven VPN лучше выбрать для домашнего роутера и Smart TV?",
+        "name": "Хватит ли процессора недорогого роутера для YouTube в 4K через VLESS REALITY?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Если через роутер настроен точечный обход (только YouTube и нужные сайты, а Кинопоиск, IPTV и игры идут напрямую), для 1-2 телевизоров обычно хватает «Стандарта» (500 ГБ, до 100 Мбит/с, 4 устройства). Для активного просмотра 4K-видео всей семьёй и большого числа устройств лучше подойдёт «Про» (1000 ГБ, до 200 Мбит/с, 6 устройств). Проверить связку можно бесплатно за 3 дня на пробном тарифе Про."
+          "text": "Современные роутеры с OpenWrt 24.10 и 256+ МБ ОЗУ на ARM-процессорах спокойно тянут 100-200 Мбит/с и несколько потоков 4K одновременно. Упереться в процессор могут только старые модели на слабых MIPS-чипах - там скорость туннеля обычно ограничена 20-50 Мбит/с."
         }
       },
       {
         "@type": "Question",
-        "name": "Что делать, если у меня телевизор LG (webOS) или Samsung (Tizen), а роутер обычный от провайдера?",
+        "name": "Как завернуть через VPN на роутере только один телевизор, не трогая телефоны и ПК в квартире?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "На LG webOS и Samsung Tizen нельзя поставить обычный VLESS-клиент. Самый быстрый и надёжный выход без замены роутера - подключить к телевизору по HDMI недорогую приставку на Android TV и установить на неё Happ. Альтернатива - добавить в домашнюю сеть роутер с поддержкой OpenWrt 24.10 и podkop."
+          "text": "Закрепите за телевизором постоянный локальный IP в разделе DHCP на OpenWrt, а в настройках секции podkop укажите этот адрес в фильтре по устройствам или подсетям. Остальные домашние устройства под правила этой секции не попадут."
         }
       },
       {
         "@type": "Question",
-        "name": "Нужно ли менять ссылки в podkop после продления подписки или перевыпуска?",
+        "name": "Какой тариф лучше выбрать для домашнего роутера с несколькими телевизорами?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "При обычном продлении - нет: после окончания срока ссылки временно отключаются, а после продления снова начинают работать автоматически. Но если вы нажали «Перевыпустить» в карточке роутера, старые ключи отзываются - тогда нужно заменить обе ссылки в настройках podkop на новые."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Почему на моём Android TV приложение VPN вылетает во время просмотра видео?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "На старых и бюджетных телевизорах с 1 ГБ оперативной памяти (особенно на Android TV 9) системе не хватает памяти одновременно на видеоплеер и локальный VPN-туннель. В такой ситуации стабильнее вынести VPN на роутер (OpenWrt + podkop) или использовать внешнюю ТВ-приставку с 2 ГБ ОЗУ и выше."
+          "text": "При точечной маршрутизации (только YouTube и заблокированные ресурсы) для 1-2 телевизоров обычно хватает «Стандарта» (500 ГБ, до 100 Мбит/с, 4 устройства). Если дома регулярно смотрят 4K на нескольких экранах или через роутер идёт много зарубежного трафика, комфортнее «Про» (1000 ГБ, до 200 Мбит/с, 6 устройств)."
         }
       }
     ]
@@ -198,8 +190,8 @@
         </nav>
         <span class="blog-badge">Роутер и Smart TV</span>
         <h1>VPN на роутер (OpenWrt + podkop) и Smart TV: как настроить домашнюю сеть и YouTube на телевизоре</h1>
-        <p class="lead">На телефоне YouTube работает, а на телевизоре бесконечно крутится загрузка. Разбираем два понятных пути для дома: прямую установку клиента на Android TV и настройку роутера на OpenWrt + podkop с автоматическим выбором маршрута для LG, Samsung, приставок и всей квартиры - без поломки Кинопоиска, банков и локального IPTV.</p>
-        <div class="blog-meta"><span>Опубликовано <time datetime="2026-11-25">25 ноября 2026</time></span><span aria-hidden="true">·</span><span>9 мин чтения</span></div>
+        <p class="lead">На телефоне YouTube работает, а на телевизоре бесконечно крутится загрузка. Разбираем два пути для дома: установку клиента прямо на Android TV и настройку роутера OpenWrt + podkop (с движком podkop-engine под современный Xray REALITY) для LG, Samsung, консолей и всей квартиры - без поломки Кинопоиска, банков и IPTV.</p>
+        <div class="blog-meta"><span>Опубликовано <time datetime="2026-11-25">25 ноября 2026</time></span><span aria-hidden="true">·</span><span>Обновлено <time datetime="2026-12-14">14 декабря 2026</time></span><span aria-hidden="true">·</span><span>8 мин чтения</span></div>
       </div>
     </section>
     <section class="section blog-section">
@@ -220,7 +212,7 @@
           <div class="blog-body">
             <section id="tv-os-choice">
               <h2>YouTube на телевизоре: сначала определите систему вашего Smart TV</h2>
-              <p>Перед тем как покупать новый роутер или лезть в прошивку, проверьте, какая операционная система стоит в вашем телевизоре. По поисковым запросам и веткам 4PDA это главная развилка: половине владельцев вообще не нужно трогать домашний роутер, а другой половине приложение на сам телевизор поставить физически невозможно.</p>
+              <p>Прежде чем покупать новый роутер или менять прошивку, проверьте ОС телевизора: на Android TV часто хватает обычного приложения, а на закрытых системах LG и Samsung поставить клиент на сам экран нельзя.</p>
 <div class="table-wrap" role="region" aria-label="Выбор способа подключения VPN для разных платформ Smart TV" tabindex="0">
   <table>
     <thead>
@@ -228,7 +220,7 @@
         <th scope="col">Платформа ТВ / приставки</th>
         <th scope="col">Приложение прямо на ТВ</th>
         <th scope="col">Оптимальное решение</th>
-        <th scope="col">Важные нюансы</th>
+        <th scope="col">Нюансы</th>
       </tr>
     </thead>
     <tbody>
@@ -236,13 +228,13 @@
         <th scope="row">Android TV / Google TV (Xiaomi, TCL, Sony, ТВ-приставки)</th>
         <td>Да (Happ или FlClashX)</td>
         <td>Приложение на ТВ (если >= 2 ГБ ОЗУ) либо роутер</td>
-        <td>На старых ТВ с 1 ГБ ОЗУ (Android TV 9) локальный VPN может вылетать при видео - там стабильнее роутер или внешняя приставка</td>
+        <td>На старых ТВ с 1 ГБ ОЗУ (Android TV 9) локальный VPN может вылетать на видео - стабильнее роутер или внешняя ТВ-приставка</td>
       </tr>
       <tr>
         <th scope="row">LG (webOS)</th>
         <td>Нет полноценных VLESS-клиентов</td>
         <td>Роутер (OpenWrt + podkop) или ТВ-приставка на Android TV</td>
-        <td>Закрытая система; сторонние костыли часто слетают после обновлений webOS</td>
+        <td>Закрытая система; сторонние обходы часто слетают после обновлений webOS</td>
       </tr>
       <tr>
         <th scope="row">Samsung (Tizen)</th>
@@ -254,7 +246,7 @@
         <th scope="row">Hisense (VIDAA), Apple TV, PS5 / Xbox</th>
         <td>Нет (на Apple TV - только ограниченные клиенты через зарубежный App Store)</td>
         <td>Роутер с выборочной маршрутизацией</td>
-        <td>Роутер закрывает сразу и телевизор, и приставку, и все домашние экраны без настройки каждого</td>
+        <td>Один роутер закрывает телевизор, приставку и остальные домашние экраны сразу</td>
       </tr>
     </tbody>
   </table>
@@ -262,79 +254,68 @@
             </section>
             <section id="android-tv-direct">
               <h2>Способ 1. Happ или FlClashX прямо на Android TV (без настройки роутера)</h2>
-              <p>Если у вас телевизор или приставка на Android TV / Google TV с нормальным запасом памяти (от 2 ГБ ОЗУ), проще всего подключить сам телевизор отдельным устройством - это занимает 5 минут и не затрагивает остальную домашнюю сеть.</p>
+              <p>Если телевизор или приставка работает на Android TV / Google TV и имеет от 2 ГБ ОЗУ, проще подключить его отдельным устройством за 5 минут, не трогая роутер.</p>
 <ol>
-  <li><strong>Добавьте телевизор в подписку.</strong> В <a href="https://t.me/GetRavenBot?start=seo_vpn-na-router-openwrt-podkop-smart-tv">боте @GetRavenBot</a> или <a href="../../app/">кабинете на сайте</a> откройте «Мои подписки» - «Устройства» - «Добавить устройство» - <strong>«TV / Android TV»</strong> и откройте страницу подключения (удобнее открыть её на телефоне).</li>
-  <li><strong>Установите Happ (или FlClashX) на телевизор.</strong> По опыту пользователей 4PDA, на Android TV удобнее <strong>Happ</strong> - его интерфейс адаптирован под обычный пульт. Если клиента нет в Google Play телевизора, перенесите APK со страницы подключения Raven VPN одним из проверенных способов:
-    <ul>
-      <li><strong>Send Files to TV</strong> (установите из магазина на телефон и ТВ, перешлите скачанный APK по домашнему Wi-Fi);</li>
-      <li><strong>Downloader</strong> на телевизоре или обычная <strong>USB-флешка</strong> с файловым менеджером (для продвинутых - отправка по Wi-Fi через <em>atvTools</em>).</li>
-    </ul>
-    Не забудьте разрешить установку приложений из неизвестных источников для выбранного проводника в настройках Android TV.</li>
-  <li><strong>Импортируйте подписку.</strong> На странице подключения выберите Android TV и Happ, нажмите «Показать QR-код» (либо скопируйте ссылку) и добавьте профиль в Happ на телевизоре.</li>
-  <li><strong>Выберите «Авто - Обычный VPN».</strong> Российские онлайн-кинотеатры и сайты останутся напрямую благодаря встроенным правилам, а YouTube заработает через туннель.</li>
+  <li>В <a href="https://t.me/GetRavenBot?start=seo_vpn-na-router-openwrt-podkop-smart-tv">боте @GetRavenBot</a> или <a href="../../app/">веб-кабинете</a> откройте «Мои подписки» - «Устройства» - «Добавить устройство» - <strong>«TV / Android TV»</strong> и откройте страницу подключения (удобнее на телефоне).</li>
+  <li>Поставьте на телевизор <strong>Happ</strong> (его интерфейс удобнее под обычный пульт) или <strong>FlClashX</strong>. Если клиента нет в Google Play телевизора, перенесите APK со страницы подключения через <em>Send Files to TV</em>, приложение <em>Downloader</em>, обычную USB-флешку (или по Wi-Fi через <em>atvTools</em>) и разрешите установку из неизвестных источников для выбранного проводника.</li>
+  <li>На странице подключения выберите Android TV и Happ, откройте QR-код (или скопируйте ссылку) и импортируйте подписку в приложении на ТВ.</li>
+  <li>Выберите <strong>«Авто - Обычный VPN»</strong>: российские кинотеатры и сайты пойдут напрямую по встроенным правилам, а YouTube - через туннель.</li>
 </ol>
-<blockquote><p>Если на старом телевизоре с Android TV 9 и 1 ГБ оперативной памяти VPN-клиент закрывается во время просмотра 1080p/4K или тормозит пульт, не мучайте железо телевизора - вынесите маршрутизацию на роутер (способ ниже) либо подключите к HDMI недорогую современную ТВ-приставку.</p></blockquote>
             </section>
             <section id="openwrt-podkop-guide">
               <h2>Способ 2. Роутер на OpenWrt + podkop: настройка для всей квартиры и Smart TV</h2>
-              <p>Главное преимущество связки <strong>OpenWrt + podkop</strong> (на базе ядра <code>sing-box</code>) - <strong>точечная маршрутизация по доменам (Split Routing)</strong>. Через VPN уходят только выбранные вами заблокированные ресурсы (например, YouTube, Discord и зарубежные сайты), а Кинопоиск, Rutube, банки, Госуслуги, торренты и локальное IPTV идут напрямую через вашего провайдера на полной скорости, без лишней нагрузки на процессор роутера и без расхода квоты трафика.</p>
+              <p>Связка <strong>OpenWrt + podkop</strong> даёт <strong>точечную маршрутизацию по доменам (Split Routing)</strong>: в туннель уходят только выбранные заблокированные ресурсы (например, YouTube и зарубежные сайты), а Кинопоиск, Rutube, банки, Госуслуги, торренты и локальное IPTV идут напрямую через провайдера на полной скорости.</p>
 <h3>Что проверить в роутере до начала</h3>
 <ul>
-  <li><strong>Версия OpenWrt:</strong> рекомендуемая стабильная ветка - <strong>OpenWrt 24.10</strong> и новее.</li>
-  <li><strong>Запас памяти:</strong> на накопителе роутера должно быть минимум <strong>20-40 МБ</strong> свободного места под <code>podkop</code> и <code>sing-box</code>, а оперативной памяти - желательно <strong>от 256 МБ ОЗУ</strong>. На популярных недорогих моделях под OpenWrt (вроде Xiaomi AX3000T или Cudy WR3000) перед покупкой проверяйте точную аппаратную ревизию: на урезанных версиях с малым флешем/ОЗУ пакеты приходится ужимать.</li>
-  <li><strong>Резервная копия:</strong> до любых изменений сохраните бэкап настроек в LuCI («Система - Резервное копирование / Перепрошивка»).</li>
+  <li>версия прошивки - стабильная ветка <strong>OpenWrt 24.10</strong> и новее;</li>
+  <li>минимум <strong>20-40 МБ</strong> свободного места на накопителе под <code>podkop</code> и движок <code>podkop-engine</code> (Xray) и желательно от <strong>256 МБ ОЗУ</strong> (перед покупкой моделей вроде Xiaomi AX3000T или Cudy WR3000 сверяйте точную аппаратную ревизию);</li>
+  <li>резервная копия текущих настроек в LuCI («Система - Резервное копирование / Перепрошивка»).</li>
 </ul>
-<h3>Шаг 1. Получите отдельные ссылки «Роутер / podkop» в Raven VPN</h3>
-<p>В российском боте <a href="https://t.me/GetRavenBot?start=seo_vpn-na-router-openwrt-podkop-smart-tv">@GetRavenBot</a> или в <a href="../../app/">кабинете на сайте</a> перейдите в «Мои подписки» - «Устройства» - «Добавить устройство» - <strong>«Роутер / podkop»</strong>. Роутер занимает одно обычное место в подписке и получает собственные VLESS-ссылки (обычно <strong>«Германия · прямой»</strong> и <strong>«Германия»</strong> - по доступности для вашей подписки). Переносить на роутер ссылку от телефона нельзя.</p>
-<h3>Шаг 2. Установите podkop на роутер OpenWrt</h3>
-<p>Подключитесь к роутеру по SSH и запустите официальный установщик <code>itdoginfo/podkop</code> (актуальная документация доступна на <code>podkop.net</code>):</p>
+<h3>Шаг 1. Получите ссылки «Роутер / podkop» в Raven VPN</h3>
+<p>В <a href="https://t.me/GetRavenBot?start=seo_vpn-na-router-openwrt-podkop-smart-tv">боте @GetRavenBot</a> или <a href="../../app/">веб-кабинете</a> перейдите в «Мои подписки» - «Устройства» - «Добавить устройство» - <strong>«Роутер / podkop»</strong>. Роутер занимает один обычный слот в подписке и получает собственные VLESS-ссылки (обычно <strong>«Германия · прямой»</strong> и <strong>«Германия»</strong> по доступности). Копировать на роутер ссылку от телефона нельзя.</p>
+<h3>Шаг 2. Установите podkop и переключите движок на podkop-engine</h3>
+<p>Подключитесь к роутеру по SSH и запустите официальный установщик <code>itdoginfo/podkop</code> (актуальная документация - на <code>podkop.net</code>):</p>
 <pre><code>ssh root@192.168.1.1
 sh &lt;(wget -O - https://raw.githubusercontent.com/itdoginfo/podkop/refs/heads/main/install.sh)</code></pre>
-<p>Для роутерных ссылок Raven VPN (VLESS TCP REALITY) достаточно штатного <code>podkop</code> - устанавливать альтернативные сборки ради транспорта XHTTP не нужно.</p>
-<h3>Шаг 3. Настройте секцию с автоматическим выбором (URLTest) в LuCI</h3>
+<p>После установки переключите движок в <code>podkop</code> со стандартного <code>sing-box</code> на <strong><code>podkop-engine</code></strong> (альтернативный движок на базе Xray внутри самого <code>podkop</code>, инструкция по переключению - на <code>podkop.net</code>). Это важно из-за перехода серверов на современный Xray (v26.11.9 и новее): новый REALITY требует постквантовый обмен ключами <code>X25519MLKEM768</code>, с которым штатный <code>sing-box</code> в <code>podkop</code> перестаёт устанавливать соединение. Движок <code>podkop-engine</code> поддерживает Xray и стабильно работает и до, и после обновления серверов.</p>
+<h3>Шаг 3. Настройте секцию с URLTest в LuCI</h3>
 <ol>
-  <li>Откройте веб-интерфейс роутера OpenWrt (LuCI) и перейдите в <strong>«Сервисы - Podkop»</strong>.</li>
-  <li>В настройках секции в поле <strong>«Тип подключения»</strong> выберите <strong>«Proxy»</strong>.</li>
-  <li>Если в карточке роутера выданы <strong>две ссылки</strong>, в поле <strong>«Тип конфигурации»</strong> выберите <strong>«URLTest»</strong> и вставьте обе ссылки из карточки Raven VPN в поле <strong>«Ссылки прокси для URLTest»</strong> по одной. Роутер будет сам проверять оба маршрута и автоматически переключаться на рабочий.</li>
-  <li>Если доступна <strong>одна ссылка</strong>, выберите <strong>«URL подключения»</strong> и вставьте её в поле <strong>«URL конфигурации прокси»</strong>.</li>
-  <li>В разделе списков маршрутизации (<em>Community Lists</em>) выберите нужные категории (например, YouTube и основные заблокированные ресурсы), чтобы российский трафик шёл напрямую. Если хотите завернуть конкретный телевизор отдельно - закрепите его статический IP в DHCP OpenWrt и используйте отдельную секцию podkop.</li>
-  <li>Нажмите <strong>«Сохранить и применить» (Save &amp; Apply)</strong> и проверьте доступность туннеля на вкладке «Диагностика» в podkop.</li>
+  <li>Откройте LuCI и перейдите в <strong>«Сервисы - Podkop»</strong>.</li>
+  <li>В поле <strong>«Тип подключения»</strong> выберите <strong>«Proxy»</strong>.</li>
+  <li>Если выданы <strong>две ссылки</strong>, выберите в поле <strong>«Тип конфигурации»</strong> значение <strong>«URLTest»</strong> и добавьте обе ссылки в <strong>«Ссылки прокси для URLTest»</strong> по одной - роутер сам проверит маршруты и переключится на живой. Если доступна <strong>одна ссылка</strong>, выберите <strong>«URL подключения»</strong> и вставьте её в <strong>«URL конфигурации прокси»</strong>.</li>
+  <li>В разделе списков (<em>Community Lists</em>) отметьте нужные категории (например, YouTube и основные заблокированные ресурсы), чтобы российский трафик шёл напрямую.</li>
+  <li>Нажмите <strong>«Сохранить и применить» (Save &amp; Apply)</strong> и проверьте туннель на вкладке «Диагностика» в podkop.</li>
 </ol>
-<h3>Честные ограничения роутерного режима Raven VPN</h3>
+<h3>Ограничения роутерного режима</h3>
 <ul>
-  <li><strong>Белые списки на роутере не работают.</strong> Карточка «Роутер / podkop» выдаёт только маршруты обычного VPN (для домашнего интернета). Даже если поставить альтернативный <code>podkop-engine</code> с поддержкой XHTTP, сервисный профиль белых списков на роутер не выдаётся.</li>
-  <li><strong>Срок и перевыпуск.</strong> Когда подписка заканчивается, ссылки роутера отключаются; после продления они снова работают с теми же ключами. Если вы нажмёте <strong>«Перевыпустить»</strong> в карточке роутера, замените в podkop обе ссылки на новые.</li>
-  <li><strong>Общие лимиты тарифа.</strong> Все домашние устройства за роутером делят месячный пакет трафика и потолок скорости вашего тарифа (например, 500 ГБ и до 100 Мбит/⁠с на «Стандарте» или 1000 ГБ и до 200 Мбит/⁠с на «Про» - см. <a href="../../pricing/">тарифы Raven VPN</a>).</li>
+  <li><strong>Профиль «Белых списков» на роутер не выдаётся.</strong> Карточка «Роутер / podkop» отдаёт только маршруты обычного VPN для домашнего интернета - даже после переключения на <code>podkop-engine</code> сервисный профиль белых списков на роутер не выдаётся.</li>
+  <li><strong>Срок и перевыпуск.</strong> После окончания подписки ссылки отключаются, а после продления снова работают с теми же ключами. При нажатии <strong>«Перевыпустить»</strong> в карточке роутера замените в podkop обе ссылки на новые.</li>
+  <li><strong>Общие лимиты тарифа.</strong> Все устройства за роутером делят месячный пакет трафика и потолок скорости вашего тарифа (подробности - в <a href="../../pricing/">тарифах Raven VPN</a>).</li>
 </ul>
             </section>
             <section id="router-smart-tv-pitfalls">
               <h2>4 грабли на роутере и Smart TV: почему YouTube крутится, даже когда podkop зелёный</h2>
-              <p>По материалам Хабра и темам на 4PDA большинство ситуаций, когда podkop настроен правильно, но на телевизоре LG, Samsung или Android TV видео всё равно не идёт, сводятся к четырём сетевым деталям:</p>
+              <p>Если podkop показывает живой туннель, а на LG, Samsung или Android TV ролики всё равно не запускаются, проверьте четыре вещи:</p>
 <ol>
-  <li><strong>Жёстко зашитый DNS в Smart TV и DoH в браузерах.</strong> Телевизоры часто игнорируют DNS, выданный роутером по DHCP, и стучатся напрямую в <code>8.8.8.8</code> или <code>1.1.1.1</code>. В результате <code>dnsmasq</code> на роутере не видит запрос к YouTube и не отправляет его в туннель. Проверьте в настройках OpenWrt / podkop перехват DNS (порт 53 на локальный резолвер) и не держите параллельно конфликтующие службы вроде отдельно настроенного <code>https-dns-proxy</code> или неувязанного <code>AdGuard Home</code>. На компьютерах в той же сети отключите сторонний Secure DNS (DoH) в браузере, иначе браузер обойдёт доменные правила роутера.</li>
-  <li><strong>Утечки и сбои по IPv6.</strong> Если домашний провайдер раздаёт IPv6, а правила туннеля покрывают только IPv4, телевизор или ПК могут открыть YouTube по IPv6 напрямую через провайдера - и сразу упереться в замедление. В части случаев <code>sing-box</code> также получает ошибки при резолвинге по IPv6. Проверьте IPv6-маршруты на WAN/LAN и при проблемах отключите IPv6 для домашнего сегмента, если туннель работает по IPv4.</li>
-  <li><strong>Превью роликов загружаются, а само видео стоит.</strong> Как показывают замеры на Хабре, страница YouTube и сами видеопотоки (<code>googlevideo.com</code> и сопутствующие домены) отдаются с разных узлов. Если вы прописывали домены вручную вместо готового списка YouTube в podkop, одного <code>youtube.com</code> недостаточно. После добавления списка обязательно перезагрузите телевизор или переподключите его к Wi-Fi, чтобы сбросить старый DNS-кэш.</li>
-  <li><strong>Сбитое системное время на старых Smart TV.</strong> На телевизорах LG и Samsung неверные дата или часовой пояс вызывают ошибку проверки TLS-сертификатов, которая маскируется под «нет интернета». Проверьте автосинхронизацию времени в меню ТВ.</li>
+  <li><strong>Жёстко зашитый DNS в Smart TV и DoH в браузерах.</strong> Телевизоры часто игнорируют DNS роутера и стучатся напрямую в <code>8.8.8.8</code> или <code>1.1.1.1</code>, из-за чего <code>dnsmasq</code> не видит запрос к YouTube и не отправляет его в туннель. Проверьте в OpenWrt / podkop перехват DNS (порт 53 на локальный резолвер), уберите конфликтующие службы вроде отдельно настроенного <code>https-dns-proxy</code> или неувязанного <code>AdGuard Home</code>, а на ПК в домашней сети отключите сторонний Secure DNS (DoH) в браузере.</li>
+  <li><strong>Утечки и сбои по IPv6.</strong> Когда провайдер раздаёт IPv6, а правила туннеля покрывают только IPv4, телевизор или ПК уходят в YouTube по IPv6 напрямую мимо роутерного маршрута (либо движок маршрутизации спотыкается на IPv6-резолвинге). Если туннель работает по IPv4, проверьте IPv6-маршруты на WAN/LAN или отключите IPv6 для домашнего сегмента.</li>
+  <li><strong>Превью открываются, а само видео стоит.</strong> Страница YouTube и видеопотоки (<code>googlevideo.com</code> и сопутствующие домены) отдаются с разных узлов. Одного ручного <code>youtube.com</code> мало - используйте готовый список YouTube в podkop, а после его добавления перезагрузите телевизор или переподключите его к Wi-Fi, чтобы сбросить старый DNS-кэш.</li>
+  <li><strong>Сбитая дата на старом Smart TV.</strong> Неверные дата или часовой пояс на LG и Samsung ломают проверку TLS-сертификатов, что выглядит как отсутствие интернета - проверьте автосинхронизацию времени в меню ТВ.</li>
 </ol>
-<p>Те же проблемы с DoH, IPv6 и неполными списками доменов часто приводят к тому, что ИИ-сервисы и зарубежные сайты видят российский регион даже с включённым VPN - все 5 каналов утечек и проверку за минуту мы разобрали в статье <a href="../../blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">«Утечки под VPN: почему Claude, Gemini и ChatGPT видят Россию»</a>.</p>
+<p>Те же проблемы с DoH, IPv6 и неполными списками доменов часто раскрывают российский регион в Claude, Gemini и ChatGPT - их разбор есть в статье <a href="../../blog/pochemu-vpn-vidit-rossiyu-utechki-dns-ipv6-webrtc/">«Утечки под VPN: почему Claude, Gemini и ChatGPT видят Россию»</a>.</p>
             </section>
             <section id="keenetic-and-other-routers">
               <h2>А если дома стоит Keenetic, Netcraze или обычный провайдерский роутер?</h2>
-              <p>В Raven VPN штатная карточка и пошаговая инструкция сделаны именно под <strong>OpenWrt + podkop</strong>. Но на практике у многих дома уже работает <strong>Keenetic</strong>, его российская линейка <strong>Netcraze</strong> либо базовый роутер от провайдера. Вот на что важно смотреть, чтобы не потратить выходные впустую:</p>
-<ul>
-  <li><strong>Встроенные VPN-клиенты роутеров в 2026 году почти не спасают.</strong> Стандартные PPTP, L2TP, OpenVPN и WireGuard на российских сетях массово режутся ТСПУ, поэтому для устойчивого обхода нужен современный протокол вроде VLESS, а на Keenetic/Netcraze его ставят поверх среды <strong>OPKG / Entware</strong> (например, через утилиту <em>XKeen</em>).</li>
-  <li><strong>Проверяйте точный индекс модели <code>KN-xxxx</code> или <code>NC-xxxx</code>, а не только название линейки.</strong> На официальной странице поддержки (<code>support.keenetic.com</code> или <code>support.netcraze.ru</code>) у совместимой модели должны быть одновременно подтверждены <strong>пакеты OPKG</strong>, поддержка <strong>USB-накопителя с EXT4</strong> (или встроенного хранилища OPKG) и <strong>CLI по SSH</strong>. Один только разъём USB ничего не гарантирует: у части моделей (например, Keenetic 4G <code>KN-1210/1211/1213</code>, Extra <code>KN-1714</code>, Speedster 4G+ <code>KN-2911</code>, Launcher <code>KN-1221</code>, Carrier <code>KN-1721</code>, а также Racer <code>KN-4010</code> и Netcraze Racer <code>NC-4010</code>) нет поддержки OPKG или USB-накопителей.</li>
-  <li><strong>Не путайте архитектуры и помните о границах схем на OPKG.</strong> Установочный архив Entware (<code>aarch64</code>, <code>mipsel</code>, <code>mips</code>) подбирается строго под точную модель - переносить каталог <code>/opt</code> с другого роутера нельзя. Кроме того, пользовательские роутерные схемы с CLI по умолчанию работают по принципу <strong>fail-open</strong> (при падении туннеля трафик может пойти напрямую, это не kill switch), а штатные «DNS-маршруты» KeeneticOS работают только тогда, когда клиенты используют DNS роутера без стороннего DoH и без обхода по IPv6.</li>
-</ul>
-<p><strong>Что выбрать, если дома обычный роутер без OpenWrt и OPKG?</strong> Не рискуйте перепрошивкой единственного домашнего роутера вслепую. Есть два простых и безопасных варианта: подключить к телевизору LG/Samsung недорогую <strong>ТВ-приставку на Android TV</strong> и поставить туда Happ за 5 минут, либо взять вторым устройством доступный роутер с поддержкой OpenWrt 24.10 (и от 256 МБ ОЗУ) и подключить его через нашу готовую карточку <strong>«Роутер / podkop»</strong>.</p>
-<p>Если на мобильном интернете вы также сталкиваетесь с ограничениями, посмотрите наши руководства для <a href="../../blog/obhod-belyh-spiskov-mobilnyj-internet/">Android</a>, <a href="../../blog/vpn-na-iphone-belye-spiski-ios/">iPhone</a> и <a href="../../blog/vpn-dlya-windows-razdacha-belye-spiski/">Windows</a>.</p>
+              <p>Готовая карточка и инструкция Raven VPN сделаны под <strong>OpenWrt + podkop</strong>. Если дома уже стоит <strong>Keenetic</strong> или <strong>Netcraze</strong>, встроенные VPN-клиенты (PPTP, L2TP, OpenVPN, WireGuard) на российских сетях массово режутся ТСПУ - для VLESS потребуется среда <strong>OPKG / Entware</strong> (например, через <em>XKeen</em>).</p>
+<p>Перед настройкой сверьте точный индекс модели <code>KN-xxxx</code> или <code>NC-xxxx</code> на <code>support.keenetic.com</code> или <code>support.netcraze.ru</code>: у роутера должны быть подтверждены пакеты <strong>OPKG</strong>, USB-накопитель с <strong>EXT4</strong> (или встроенное хранилище OPKG) и <strong>CLI по SSH</strong>. Один USB-разъём этого не гарантирует - например, у Keenetic 4G <code>KN-1210/1211/1213</code>, Extra <code>KN-1714</code>, Speedster 4G+ <code>KN-2911</code>, Launcher <code>KN-1221</code>, Carrier <code>KN-1721</code>, Racer <code>KN-4010</code> и Netcraze Racer <code>NC-4010</code> поддержки OPKG или USB-накопителей нет.</p>
+<p>Архив Entware (<code>aarch64</code>, <code>mipsel</code>, <code>mips</code>) подбирается строго под модель (переносить каталог <code>/opt</code> с другого роутера нельзя). Кроме того, такие CLI-схемы работают по принципу <strong>fail-open</strong> (при падении туннеля трафик может пойти напрямую), а «DNS-маршруты» KeeneticOS срабатывают только при использовании DNS роутера без стороннего DoH и обхода по IPv6.</p>
+<p>Если дома обычный роутер без OpenWrt и OPKG, не перепрошивайте единственную домашнюю точку вслепую: проще подключить к телевизору LG/Samsung недорогую <strong>ТВ-приставку на Android TV</strong> с Happ либо поставить вторым устройством доступный роутер с OpenWrt 24.10 и от 256 МБ ОЗУ. Для мобильных сетей и ПК смотрите руководства по <a href="../../blog/obhod-belyh-spiskov-mobilnyj-internet/">Android</a>, <a href="../../blog/vpn-na-iphone-belye-spiski-ios/">iPhone</a> и <a href="../../blog/vpn-dlya-windows-razdacha-belye-spiski/">Windows</a>.</p>
             </section>
           </div>
           <aside class="blog-cta" aria-labelledby="blog-cta-title">
             <div class="blog-cta-copy">
               <h2 id="blog-cta-title">Подключите роутер OpenWrt или Android TV бесплатно на 3 дня</h2>
-              <p>Пробный период Про: 30 ГБ, до 50 Мбит/⁠с, до 6 устройств. Готовая карточка «Роутер / podkop» с URLTest и настройка Android TV в Happ или FlClashX.</p>
+              <p>3 дня тарифа Про: 30 ГБ обычного VPN, 2 ГБ для белых списков, до 50 Мбит/⁠с и до 6 устройств. Бесплатно в Telegram или за 15 ₽ в веб-кабинете.</p>
             </div>
             <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=seo_vpn-na-router-openwrt-podkop-smart-tv" data-umami-event="blog_cta_click" data-umami-event-slug="vpn-na-router-openwrt-podkop-smart-tv"><svg class="icon"><use href="#i-send"/></svg>Попробовать 3 дня бесплатно</a>
           </aside>
@@ -352,28 +333,24 @@ sh &lt;(wget -O - https://raw.githubusercontent.com/itdoginfo/podkop/refs/heads/
       <div class="faq-list">
 
         <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Сколько мест в подписке занимает роутер и сколько телевизоров за ним может работать?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>Роутер (OpenWrt + podkop) занимает ровно одно место в разделе «Устройства» - наравне с телефоном или компьютером. Все домашние устройства за роутером (телевизоры, приставки, ноутбуки, телефоны) работают через него и делят общий месячный пакет трафика и потолок скорости вашего тарифа.</p>
+          <summary><span>Если на роутере уже стоял podkop со стандартным sing-box, нужно ли переустанавливать OpenWrt с нуля?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Нет, перепрошивать роутер не требуется. Достаточно обновить podkop и переключить его движок на podkop-engine по инструкции на podkop.net, сохранив настроенные секции маршрутизации и списки доменов.</p>
         </details>
         <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Работает ли режим «Белые списки» на роутере OpenWrt + podkop?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>Нет. Карточка «Роутер / podkop» выдаёт только маршруты обычного VPN (для домашнего проводного интернета). Режим «Белые списки» предназначен для мобильных сетей и работает в приложениях на Android, iPhone и ПК.</p>
+          <summary><span>Снизится ли скорость российских сайтов, торрентов и онлайн-игр после настройки VPN на роутере?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>При точечной маршрутизации в podkop в туннель уходят только выбранные вами списки (например, YouTube и нужные зарубежные сайты). Весь остальной трафик - Кинопоиск, банки, локальное IPTV и торренты - идёт напрямую через провайдера на полной скорости канала и не тратит квоту подписки.</p>
         </details>
         <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Какой тариф Raven VPN лучше выбрать для домашнего роутера и Smart TV?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>Если через роутер настроен точечный обход (только YouTube и нужные сайты, а Кинопоиск, IPTV и игры идут напрямую), для 1-2 телевизоров обычно хватает «Стандарта» (500 ГБ, до 100 Мбит/⁠с, 4 устройства). Для активного просмотра 4K-видео всей семьёй и большого числа устройств лучше подойдёт «Про» (1000 ГБ, до 200 Мбит/⁠с, 6 устройств). Проверить связку можно бесплатно за 3 дня на пробном тарифе Про.</p>
+          <summary><span>Хватит ли процессора недорогого роутера для YouTube в 4K через VLESS REALITY?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Современные роутеры с OpenWrt 24.10 и 256+ МБ ОЗУ на ARM-процессорах спокойно тянут 100-200 Мбит/⁠с и несколько потоков 4K одновременно. Упереться в процессор могут только старые модели на слабых MIPS-чипах - там скорость туннеля обычно ограничена 20-50 Мбит/⁠с.</p>
         </details>
         <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Что делать, если у меня телевизор LG (webOS) или Samsung (Tizen), а роутер обычный от провайдера?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>На LG webOS и Samsung Tizen нельзя поставить обычный VLESS-клиент. Самый быстрый и надёжный выход без замены роутера - подключить к телевизору по HDMI недорогую приставку на Android TV и установить на неё Happ. Альтернатива - добавить в домашнюю сеть роутер с поддержкой OpenWrt 24.10 и podkop.</p>
+          <summary><span>Как завернуть через VPN на роутере только один телевизор, не трогая телефоны и ПК в квартире?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>Закрепите за телевизором постоянный локальный IP в разделе DHCP на OpenWrt, а в настройках секции podkop укажите этот адрес в фильтре по устройствам или подсетям. Остальные домашние устройства под правила этой секции не попадут.</p>
         </details>
         <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Нужно ли менять ссылки в podkop после продления подписки или перевыпуска?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>При обычном продлении - нет: после окончания срока ссылки временно отключаются, а после продления снова начинают работать автоматически. Но если вы нажали «Перевыпустить» в карточке роутера, старые ключи отзываются - тогда нужно заменить обе ссылки в настройках podkop на новые.</p>
-        </details>
-        <details class="faq-item" data-umami-event="faq_open">
-          <summary><span>Почему на моём Android TV приложение VPN вылетает во время просмотра видео?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>На старых и бюджетных телевизорах с 1 ГБ оперативной памяти (особенно на Android TV 9) системе не хватает памяти одновременно на видеоплеер и локальный VPN-туннель. В такой ситуации стабильнее вынести VPN на роутер (OpenWrt + podkop) или использовать внешнюю ТВ-приставку с 2 ГБ ОЗУ и выше.</p>
+          <summary><span>Какой тариф лучше выбрать для домашнего роутера с несколькими телевизорами?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
+          <p>При точечной маршрутизации (только YouTube и заблокированные ресурсы) для 1-2 телевизоров обычно хватает «Стандарта» (500 ГБ, до 100 Мбит/⁠с, 4 устройства). Если дома регулярно смотрят 4K на нескольких экранах или через роутер идёт много зарубежного трафика, комфортнее «Про» (1000 ГБ, до 200 Мбит/⁠с, 6 устройств).</p>
         </details>
       </div>
       </div>
