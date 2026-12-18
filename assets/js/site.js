@@ -109,13 +109,25 @@
 
   }
 
-  // Period prices: whole roubles per month, total = monthly price x months; numbers tween on change.
-  const MONTHS = [1, 3, 6, 12];
-  const MONTH_LABEL = isEn ? ["1 month", "3 months", "6 months", "12 months"] : ["1 месяц", "3 месяца", "6 месяцев", "12 месяцев"];
-  const money = (n) => isEn ? `${n.toFixed(2)} USDT` : `${Math.round(n).toLocaleString("ru-RU")} ₽`;
+  // All reviews stay visible if JS is blocked.
+  const moreReviews = document.querySelector("[data-show-reviews]");
+  if (moreReviews) {
+    moreReviews.hidden = false;
+    moreReviews.addEventListener("click", () => {
+      moreReviews.setAttribute("aria-expanded", "true");
+      moreReviews.hidden = true;
+      const next = document.querySelector(".quote:nth-of-type(4)");
+      next.tabIndex = -1;
+      next.focus({ preventScroll: true });
+    });
+  }
+
+  // Global prices animate between independently rounded USDT rates and totals.
+  const MONTH_LABEL = ["1 month", "3 months", "6 months", "12 months"];
+  const money = (n) => `${n.toFixed(2)} USDT`;
   const plans = Array.from(document.querySelectorAll(".plan[data-prices]")).map((plan) => ({
     prices: plan.dataset.prices.split(",").map(Number),
-    totals: plan.dataset.totals?.split(",").map(Number),
+    totals: plan.dataset.totals.split(",").map(Number),
     price: plan.querySelector("[data-price]"),
     total: plan.querySelector("[data-total]"),
     shown: Number(plan.dataset.prices.split(",")[0]),
@@ -125,8 +137,8 @@
     cancelAnimationFrame(tween);
     const targets = plans.map((p) => p.prices[period]);
     const starts = plans.map((p) => p.shown);
-    plans.forEach((p, i) => {
-      p.total.textContent = period === 0 ? (isEn ? "for 1 month" : "за 1 месяц") : `${money(p.totals?.[period] ?? targets[i] * MONTHS[period])} ${isEn ? "for" : "за"} ${MONTH_LABEL[period]}`;
+    plans.forEach((p) => {
+      p.total.textContent = period === 0 ? "for 1 month" : `${money(p.totals[period])} for ${MONTH_LABEL[period]}`;
     });
     if (!motionOk()) {
       plans.forEach((p, i) => { p.shown = targets[i]; p.price.textContent = money(targets[i]); });
@@ -140,12 +152,12 @@
     };
     tween = requestAnimationFrame(step);
   };
-  document.querySelectorAll('input[name="period"]').forEach((input) => {
+  if (plans.length) document.querySelectorAll('input[name="period"]').forEach((input) => {
     input.addEventListener("change", () => render(Number(input.value)));
   });
   reduced.addEventListener("change", () => {
     const selected = document.querySelector('input[name="period"]:checked');
-    if (selected) render(Number(selected.value));
+    if (plans.length && selected) render(Number(selected.value));
   });
 
   // Hero: the raven blinks every 5-7 s and rests when the hero is offscreen.
@@ -235,7 +247,7 @@
         menuButton.focus();
       }
     });
-    window.matchMedia("(max-width: 900px)").addEventListener("change", closeNav);
+    window.matchMedia(document.documentElement.lang === "ru" ? "(max-width: 1050px)" : "(max-width: 900px)").addEventListener("change", closeNav);
   }
 
   const languagePickers = Array.from(document.querySelectorAll(".language-picker"));

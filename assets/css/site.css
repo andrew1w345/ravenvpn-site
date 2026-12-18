@@ -46,7 +46,6 @@
   --floor: rgba(0, 0, 0, 0.55); --spot: rgba(255, 255, 255, 0.045);
   color-scheme: dark;
 }
-@view-transition { navigation: auto; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -89,11 +88,15 @@ p { margin: 0; }
   width: 40px; height: 40px; flex: none; padding: 3px; object-fit: contain;
   border: 1px solid #C7C8C5; border-radius: 10px; background: #DEDFDA;
 }
-.nav { display: flex; gap: 28px; margin-left: auto; }
+.nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+.nav-download { display: inline-flex; gap: 6px; align-items: center; }
+html:lang(ru) .site-header .brand { white-space: nowrap; }
+.nav-download .icon { width: 16px; height: 16px; }
+.nav .theme-toggle span { display: none; }
 .nav a { text-decoration: none; color: var(--muted); font-size: 16px; transition: color var(--ease); }
 .nav a:hover { color: var(--fg); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
-/* The cabinet is RU-only and answers only through a VPN: the entry fades in after the probe instead of holding an empty slot. */
+/* Keep room for the signed-in label while the RU session check completes. */
 #cabinet-entry { flex: none; animation: cabinet-in 0.2s ease; }
 #cabinet-entry[hidden] { display: none; }
 @keyframes cabinet-in { from { opacity: 0; } }
@@ -117,6 +120,7 @@ p { margin: 0; }
 }
 .hero h1 { font-size: 62px; line-height: 68px; font-weight: 800; letter-spacing: -0.025em; }
 .hero h1 .keep { white-space: nowrap; }
+html:lang(ru) .hero h1 .keep, html:lang(ru) .hero-actions .text-link { color: var(--accent-text); }
 .hero h1 .mark {
   text-decoration: underline; text-decoration-color: var(--accent);
   text-decoration-thickness: 6px; text-underline-offset: 11px; text-decoration-skip-ink: none;
@@ -127,7 +131,6 @@ p { margin: 0; }
 .hero-buttons { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .hero-actions .text-link { grid-area: 3 / 1; }
 .hero-note { grid-area: 2 / 1 / 3 / 3; font-size: 15px; line-height: 22px; color: var(--muted); }
-.hero-actions .hero-note a { color: var(--fg); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
 .android-download, .app-download { margin-top: 28px; display: grid; justify-items: start; gap: 10px; }
 .windows-hero { display: grid; gap: 48px; }
 .window-shot { margin: 0; max-width: 960px; padding: 8px; border-radius: 18px; background: var(--stage); border: 1px solid var(--stage-line); box-shadow: 0 28px 60px -28px var(--floor); }
@@ -475,6 +478,69 @@ p { margin: 0; }
 .plan-specs dt { color: var(--muted); }
 .plan-specs dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .plan .btn { width: 100%; align-self: end; }
+
+/* RU checkout. A browser without :has still gets three working monthly offers. */
+.ru-pricing { padding-block: 64px; }
+.ru-pricing .pricing-head { align-items: center; margin-bottom: 32px; }
+.ru-pricing .plans { grid-template-rows: repeat(5, auto); }
+.ru-pricing .plan { grid-row: span 5; padding: 26px; }
+.plan-card { display: contents; }
+.plan-card input, .plan-info { display: none; }
+.ru-pricing .plan-price { margin-top: 20px; }
+.ru-pricing .plan-specs { margin: 20px 0 16px; }
+.order-total { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.order-total b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.order-saving { color: light-dark(#317255, #8DD4AE); font-size: 14px; line-height: 21px; margin-top: 4px; }
+.plan-order .btn { margin-top: 10px; }
+.plan-order .btn-primary { margin-top: 16px; }
+.ru-pricing [data-term] { display: none; }
+.ru-pricing:has(#period-1:checked) [data-term="1"],
+.ru-pricing:has(#period-3:checked) [data-term="3"],
+.ru-pricing:has(#period-6:checked) [data-term="6"],
+.ru-pricing:has(#period-12:checked) [data-term="12"] { display: revert; }
+@supports not selector(:has(*)) {
+  .ru-pricing .period { display: none; }
+  .ru-pricing [data-term="1"] { display: revert; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .ru-pricing .plans { gap: 14px; }
+  .ru-pricing .plan { padding: 16px; }
+  .ru-pricing .plan-top { gap: 6px; flex-wrap: wrap; }
+  .ru-pricing .plan h3 { font-size: 23px; }
+  .ru-pricing .plan-specs div { font-size: 15px; gap: 6px; }
+}
+@media (max-width: 900px) {
+  .ru-pricing { padding-block: 32px; }
+  .ru-pricing .pricing-head { gap: 20px; margin-bottom: 16px; }
+  .ru-pricing .plans { grid-template-rows: none; gap: 10px; }
+  .ru-pricing .plan { grid-row: auto; }
+  .ru-pricing .period label { font-size: 14px; white-space: nowrap; }
+  .ru-pricing .btn { font-size: 16px; min-height: 50px; }
+  @supports selector(:has(*)) {
+    .ru-pricing .plan { display: contents; }
+    .plan-card {
+      display: grid; grid-template-columns: 1fr auto; position: relative; row-gap: 8px;
+      border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px;
+      background: light-dark(#FFF, var(--surface));
+    }
+    .plan-card input { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .plan-card:has(:checked) { border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); }
+    .plan-card:has(:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+    .plan-card .plan-desc, .plan-card .badge, .plan-card .plan-specs { display: none; }
+    .ru-pricing .plan-price { margin: 0; gap: 4px; }
+    .plan-card h3, .plan-card .plan-price b { font-size: 18px; font-weight: 700; line-height: 25px; }
+    .plan-card .plan-price span { font-size: 12px; line-height: 1; }
+    .plan-info { display: block; grid-column: 1 / -1; color: color-mix(in srgb, var(--fg) 40%, var(--muted)); font-size: 14px; line-height: 1.55; }
+    .ru-pricing:has(#period-1:checked) .plan-unit { display: none; }
+    .plan-order { display: none; grid-row: 4; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 15px; }
+    .plan-card:has(:checked) + .plan-order { display: block; }
+  }
+}
+@media (max-width: 374px) {
+  .ru-pricing { --gutter: 12px; }
+  .plan-card { padding: 13px 10px; }
+  .plan-info { font-size: 13px; }
+}
 .trial {
   margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
   padding: 24px 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center;
@@ -490,6 +556,7 @@ p { margin: 0; }
 .reviews-intro .text-link { margin-top: 24px; }
 .reviews-raven { margin-top: 48px; width: 290px; }
 .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; }
+[data-show-reviews] { display: none; }
 .quote { margin: 0; border-left: 3px solid var(--accent); padding-left: 24px; }
 .quote p { font-size: 20px; line-height: 31px; }
 .quote footer { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
@@ -581,7 +648,7 @@ p { margin: 0; }
   :root { --section: 68px; --gutter: 20px; }
   body { font-size: 16px; line-height: 25px; }
   .header-row { min-height: 64px; gap: 12px; }
-  .site-header .brand span { display: none; }
+  html:lang(en) .site-header .brand span { display: none; }
   .hero h1 { font-size: 36px; line-height: 42px; }
   .hero h1 .mark { text-decoration-thickness: 4px; text-underline-offset: 7px; }
   .hero .lead { font-size: 17px; line-height: 27px; margin-top: 22px; }
@@ -591,6 +658,17 @@ p { margin: 0; }
   .hero-note { grid-area: 2 / 1; margin-top: 10px; text-align: center; }
   .hero-actions .text-link { grid-area: 3 / 1; justify-self: center; margin-top: 6px; }
   .hero-visual { max-width: 400px; margin-top: 8px; }
+  html:lang(ru) .hero-grid { padding-block: 32px 16px; gap: 12px; }
+  html:lang(ru) .hero h1 { font-size: clamp(27px, 8.7vw, 36px); line-height: 1.12; letter-spacing: -.035em; }
+  html:lang(ru) .hero .lead { font-size: 16px; line-height: 1.48; margin-top: 14px; }
+  html:lang(ru) .hero-actions { margin-top: 20px; }
+  html:lang(ru) .hero-buttons { gap: 10px; }
+  html:lang(ru) .hero-buttons .btn { font-size: 16px; min-height: 50px; }
+  html:lang(ru) .hero .hero-note, html:lang(ru) .hero-actions .text-link { font-size: 14px; line-height: 21px; }
+  html:lang(ru) .hero-visual { width: 76%; margin-top: 0; }
+  html:lang(ru) #features { padding-block: 40px; }
+  html:lang(ru) #features .section-head { margin-bottom: 24px; }
+  html:lang(ru) #features .features-grid { gap: 24px; }
   .facts-grid { grid-template-columns: minmax(0, 1fr); }
   .fact { padding: 18px 0; }
   .fact + .fact { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
@@ -624,6 +702,10 @@ p { margin: 0; }
   .trial { grid-template-columns: minmax(0, 1fr); padding: 24px; }
   .trial .btn { width: 100%; }
   .quotes { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .quotes:has([data-show-reviews]:not([hidden])) .quote:nth-of-type(n+4) { display: none; }
+  @supports selector(:has(*)) {
+    [data-show-reviews] { display: inline-flex; }
+  }
   .quote p { font-size: 18px; line-height: 28px; }
   .quote.is-lead p { font-size: 21px; line-height: 31px; }
   .reviews-intro .text-link { margin-top: 16px; }
@@ -688,19 +770,42 @@ thead { background: var(--surface); }
 .header-row { gap: 24px; }
 .nav { gap: 22px; }
 @media (max-width: 1100px) { .nav { gap: 14px; } .nav a { font-size: 14px; } .header-row { gap: 16px; } }
+@media (min-width: 1240px) { html:lang(ru) .nav { gap: 18px; } }
+@media (min-width: 1101px) and (max-width: 1239px) {
+  html:lang(ru) .nav { gap: 14px; }
+  html:lang(ru) .nav a { font-size: 14px; }
+  html:lang(ru) .header-row { gap: 16px; }
+}
+@media (min-width: 1051px) and (max-width: 1130px) {
+  html:lang(ru) .language-full { display: none; }
+  html:lang(ru) .language-short { display: inline; }
+  .nav-download .icon { display: none; }
+}
+@media (max-width: 1050px) {
+  html:lang(ru) .header-row { position: relative; }
+  html:lang(ru) .header-actions { margin-left: auto; }
+  html:lang(ru) .menu-button { display: grid; order: 1; }
+  html:lang(ru) .nav { display: none; }
+  html:lang(ru) .nav .theme-toggle { display: flex; align-items: center; width: auto; gap: 8px; margin: 4px 8px; padding-inline: 10px; font: 500 15px var(--font); }
+  .nav .theme-toggle span { display: inline; }
+}
 @media (max-width: 900px) {
   .header-row { position: relative; }
   .menu-button { display: grid; order: 1; }
-  .nav.is-open { display: flex; position: absolute; top: 100%; left: 20px; right: 20px; z-index: 20; flex-direction: column; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+}
+@media (max-width: 1050px) {
+  .site-header .nav.is-open { display: flex; position: absolute; top: 100%; left: 20px; right: 20px; z-index: 20; flex-direction: column; align-items: stretch; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); max-height: calc(100dvh - 84px); overflow: auto; }
+  html:lang(ru) .nav a { font-size: 16px; padding: 9px 10px; }
+}
+@media (max-width: 900px) {
   .nav a { font-size: 16px; padding: 10px; }
 }
 @media (max-width: 640px) {
   .header-row { gap: 8px; }
   .header-actions { gap: 8px; }
   .header-actions .btn { padding-inline: 10px; font-size: 14px; }
-  .header-actions:has(#cabinet-entry:not([hidden])) .header-bot { width: 40px; padding: 0; }
-  .header-actions:has(#cabinet-entry:not([hidden])) .header-bot > .icon { display: block; width: 18px; height: 18px; }
-  .header-actions:has(#cabinet-entry:not([hidden])) .header-bot > span { display: none; }
+  html:lang(ru) .site-header .brand { font-size: 16px; gap: 7px; letter-spacing: -.4px; }
+  html:lang(ru) .site-header .brand img { width: 34px; height: 34px; }
   .language { font-size: 13px; min-height: 40px; }
   .language-full { display: none; }
   .language-short { display: inline; }
@@ -715,7 +820,19 @@ thead { background: var(--surface); }
   thead tr > :first-child { background: var(--surface); }
 }
 @media (max-width: 380px) {
+  html:lang(ru) .header-row { padding-inline: 10px; gap: 5px; }
+  html:lang(ru) .header-actions { gap: 5px; }
+  html:lang(ru) .site-header .brand { font-size: 14px; gap: 5px; }
+  html:lang(ru) .site-header .brand img { width: 28px; height: 28px; }
+  html:lang(ru) .header-actions .btn { font-size: 13px; padding-inline: 7px; }
   .page-hero h1 { font-size: 30px; line-height: 36px; }
+}
+@media (max-width: 430px) {
+  .privacy-hero h1 { font-size: min(32px, calc(9vw - 5px)); line-height: 1.18; }
+  .legal-text p { overflow-wrap: anywhere; }
+  html:lang(ru) .footer-grid { grid-template-columns: minmax(0, 1fr) 100px; column-gap: 12px; }
+  html:lang(ru) .footer-group a { font-size: 14px; }
+  html:lang(ru) .footer-group h3 { font-size: 12px; }
 }
 
 /* Invite page /i/ */

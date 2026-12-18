@@ -22,6 +22,11 @@
     const start = url.searchParams.get("start");
     // Site labels only: ref_ and c_ carry their own attribution, site_ labels open support.
     if (!start || !/^(ru|en)_/.test(start)) return;
+    // Paid RU starts encode the exact checkout route. Keep campaign attribution in Umami.
+    if (/^ru_plan_(start|standard|pro)_(1|3|6|12)$/.test(start)) {
+      if (prefix === "yt") link.dataset.umamiEventSource = "youtube";
+      return;
+    }
     const label = `${prefix}_${start}`;
     if (label.length > 64) return;
     url.searchParams.set("start", label);

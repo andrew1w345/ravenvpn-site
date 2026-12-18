@@ -31,7 +31,17 @@
   <link rel="preload" href="../assets/fonts/golos-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>try { const t = localStorage.getItem("raven-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
   try { if (window.WebGLRenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches && (navigator.hardwareConcurrency || 8) > 2 && (navigator.deviceMemory || 8) > 2) document.documentElement.classList.add("key-pending"); } catch {}</script>
-  <link rel="stylesheet" href="../assets/css/site.css?v=fee4e5cffbc4">
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="../assets/css/site.css?v=7b70fc894721">
+  <noscript><style>
+    .theme-toggle, .language, .language-option.is-current { display: none !important; }
+    .language-menu[hidden] { display: block !important; position: static; border: 0; min-width: 0; padding: 0; }
+    @media (max-width: 1050px) {
+      .header-row { flex-wrap: wrap; padding-block: 10px; }
+      #main-navigation { display: flex; order: 2; flex-basis: 100%; flex-wrap: wrap; gap: 6px 12px; }
+      #main-navigation a { padding: 0; font-size: 14px; }
+    }
+  </style></noscript>
   <script async src="https://raven-service.online/site.js" data-website-id="527be0be-9705-421a-beeb-8a3799fa188c" data-domains="ravenvpn.site,www.ravenvpn.site"></script>
   <script type="application/ld+json">[
   {
@@ -54,8 +64,8 @@
     "inLanguage": "ru"
   }
 ]</script>
-  <script defer src="../assets/js/site.js?v=e27fb6d086d9"></script>
-  <script defer src="../assets/js/source-label.js?v=f230d7b03e04"></script>
+  <script defer src="../assets/js/site.js?v=55a4edc81956"></script>
+  <script defer src="../assets/js/source-label.js?v=264a7262e84d"></script>
   <script defer src="../assets/js/cabinet-entry.js?v=3958d19615b5"></script>
 </head>
 <body>
@@ -97,6 +107,11 @@
     <button class="menu-button theme-toggle" type="button" aria-label="Меню" aria-controls="main-navigation" aria-expanded="false" data-menu-button><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
     <nav class="nav" id="main-navigation" data-nav-links aria-label="Разделы">
       <a href="../pricing/">Тарифы</a><a href="../setup/">Подключение</a><a href="../faq/">FAQ</a><a href="../blog/">Блог</a><a href="../support/">Поддержка</a>
+      <a class="nav-download" href="../android/" data-umami-event="android_page_click"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Android</a>
+      <a class="nav-download" href="../windows/" data-umami-event="windows_page_click"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Windows</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg><span>Переключить тему</span>
+      </button>
     </nav>
     <div class="header-actions">
       <div class="language-picker">
@@ -109,32 +124,15 @@
               <a class="language-option" href="../en/pricing/" lang="en">English</a>
             </div>
           </div>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
-        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
-      </button>
       <a class="btn btn-quiet btn-small" id="cabinet-entry" href="/app/" data-api="https://api.ravenvpn.site/api/app/v1" data-session-label="Кабинет">Войти</a>
-      <a class="btn btn-quiet btn-small header-bot" href="https://t.me/GetRavenBot?start=ru_header" aria-label="Открыть бота" data-umami-event="hero_cta_click"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg><span>Открыть бота</span></a>
     </div>
   </div></header>
   <main id="main">
 
-    <section class="page-hero">
-      <div class="wrap">
-        <nav class="breadcrumbs" aria-label="breadcrumbs">
-          <a href="../">Raven VPN</a><span>/</span><span>Тарифы</span>
-        </nav>
-
-        <h1>Тарифы Raven VPN</h1>
-        <p class="lead">Проверьте VPN бесплатно за 3 дня или выберите тариф с понятными лимитами трафика, скорости и устройств.</p>
-      </div>
-    </section>
-    <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <section class="section ru-pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
       <div class="pricing-head">
-        <div>
-          <h2 class="h2" id="pricing-title">Тарифы</h2>
-          <p>Чем дольше срок, тем ниже цена за месяц.</p>
-        </div>
+        <h1 class="h2" id="pricing-title">Тарифы Raven VPN</h1>
         <div class="period" role="radiogroup" aria-label="Срок оплаты">
           <input type="radio" name="period" id="period-1" value="0" checked><label for="period-1">1 мес</label>
           <input type="radio" name="period" id="period-3" value="1"><label for="period-3">3 мес<small>-10%</small></label>
@@ -143,44 +141,128 @@
         </div>
       </div>
       <div class="plans">
-        <article class="plan" data-prices="149,129,119,99">
-          <div><div class="plan-top"><h3>Старт</h3></div><p class="plan-desc">Для телефона и ноутбука.</p></div>
-          <div class="plan-price"><b data-price>149 ₽</b><span>/мес</span></div>
-          <p class="plan-total" data-total>за 1 месяц</p>
-          <dl class="plan-specs">
-            <div><dt>Трафик</dt><dd>250 ГБ в месяц</dd></div>
-            <div><dt>Белые списки</dt><dd>5 ГБ в месяц</dd></div>
-            <div><dt>Скорость</dt><dd>до 50 Мбит/⁠с</dd></div>
-            <div><dt>Устройства</dt><dd>2</dd></div>
-          </dl>
-          <span></span>
-          <a class="btn btn-quiet" href="https://t.me/GetRavenBot?start=ru_plan_start" data-umami-event="pricing_plan_click">Выбрать Старт</a>
+        <article class="plan" data-plan="start">
+          <div class="plan-card">
+            <input type="radio" name="plan" value="start" aria-labelledby="name-start price-start info-start">
+            <div class="plan-top"><h3 id="name-start">Старт</h3></div>
+            <p class="plan-desc">Для телефона и ноутбука.</p>
+            <div class="plan-price" id="price-start"><b data-term="1" data-price>149 ₽</b><b data-term="3" data-price>129 ₽</b><b data-term="6" data-price>119 ₽</b><b data-term="12" data-price>99 ₽</b><span>/ мес</span></div>
+            <dl class="plan-specs">
+              <div><dt>Трафик</dt><dd>250 ГБ в месяц</dd></div>
+              <div><dt>Белые списки</dt><dd>5 ГБ в месяц</dd></div>
+              <div><dt>Скорость</dt><dd>до 50 Мбит/⁠с</dd></div>
+              <div><dt>Устройства</dt><dd>2</dd></div>
+            </dl>
+            <p class="plan-info" id="info-start">2 устройства · до 50 Мбит/⁠с<br>VPN 250 ГБ · Белые списки 5 ГБ<span class="plan-unit"> / мес</span></p>
+          </div>
+          <div class="plan-order" aria-live="polite">
+            <div data-term="1">
+              <div class="order-total" id="total-start-1"><span>Старт · 1 мес.</span><b data-total>149 ₽</b></div>
+
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_start_1" data-umami-event="pricing_plan_click" aria-describedby="total-start-1">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=start&amp;months=1" data-umami-event="pricing_plan_click" aria-describedby="total-start-1">Начать на сайте</a>
+            </div>
+            <div data-term="3">
+              <div class="order-total" id="total-start-3"><span>Старт · 3 мес.</span><b data-total>387 ₽</b></div>
+              <p class="order-saving">Экономия 60 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_start_3" data-umami-event="pricing_plan_click" aria-describedby="total-start-3">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=start&amp;months=3" data-umami-event="pricing_plan_click" aria-describedby="total-start-3">Начать на сайте</a>
+            </div>
+            <div data-term="6">
+              <div class="order-total" id="total-start-6"><span>Старт · 6 мес.</span><b data-total>714 ₽</b></div>
+              <p class="order-saving">Экономия 180 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_start_6" data-umami-event="pricing_plan_click" aria-describedby="total-start-6">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=start&amp;months=6" data-umami-event="pricing_plan_click" aria-describedby="total-start-6">Начать на сайте</a>
+            </div>
+            <div data-term="12">
+              <div class="order-total" id="total-start-12"><span>Старт · 12 мес.</span><b data-total>1 188 ₽</b></div>
+              <p class="order-saving">Экономия 600 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_start_12" data-umami-event="pricing_plan_click" aria-describedby="total-start-12">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=start&amp;months=12" data-umami-event="pricing_plan_click" aria-describedby="total-start-12">Начать на сайте</a>
+            </div>
+          </div>
         </article>
-        <article class="plan is-featured" data-prices="249,219,199,169">
-          <div><div class="plan-top"><h3>Стандарт</h3><span class="badge">Рекомендуем</span></div><p class="plan-desc">Больше трафика для повседневных задач.</p></div>
-          <div class="plan-price"><b data-price>249 ₽</b><span>/мес</span></div>
-          <p class="plan-total" data-total>за 1 месяц</p>
-          <dl class="plan-specs">
-            <div><dt>Трафик</dt><dd>500 ГБ в месяц</dd></div>
-            <div><dt>Белые списки</dt><dd>15 ГБ в месяц</dd></div>
-            <div><dt>Скорость</dt><dd>до 100 Мбит/⁠с</dd></div>
-            <div><dt>Устройства</dt><dd>4</dd></div>
-          </dl>
-          <span></span>
-          <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_standard" data-umami-event="pricing_plan_click">Выбрать Стандарт</a>
+        <article class="plan is-featured" data-plan="standard">
+          <div class="plan-card">
+            <input type="radio" name="plan" value="standard" aria-labelledby="name-standard price-standard info-standard" checked>
+            <div class="plan-top"><h3 id="name-standard">Стандарт</h3><span class="badge">Рекомендуем</span></div>
+            <p class="plan-desc">Больше трафика для повседневных задач.</p>
+            <div class="plan-price" id="price-standard"><b data-term="1" data-price>249 ₽</b><b data-term="3" data-price>219 ₽</b><b data-term="6" data-price>199 ₽</b><b data-term="12" data-price>169 ₽</b><span>/ мес</span></div>
+            <dl class="plan-specs">
+              <div><dt>Трафик</dt><dd>500 ГБ в месяц</dd></div>
+              <div><dt>Белые списки</dt><dd>15 ГБ в месяц</dd></div>
+              <div><dt>Скорость</dt><dd>до 100 Мбит/⁠с</dd></div>
+              <div><dt>Устройства</dt><dd>4</dd></div>
+            </dl>
+            <p class="plan-info" id="info-standard">4 устройства · до 100 Мбит/⁠с<br>VPN 500 ГБ · Белые списки 15 ГБ<span class="plan-unit"> / мес</span></p>
+          </div>
+          <div class="plan-order" aria-live="polite">
+            <div data-term="1">
+              <div class="order-total" id="total-standard-1"><span>Стандарт · 1 мес.</span><b data-total>249 ₽</b></div>
+
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_standard_1" data-umami-event="pricing_plan_click" aria-describedby="total-standard-1">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=standard&amp;months=1" data-umami-event="pricing_plan_click" aria-describedby="total-standard-1">Начать на сайте</a>
+            </div>
+            <div data-term="3">
+              <div class="order-total" id="total-standard-3"><span>Стандарт · 3 мес.</span><b data-total>657 ₽</b></div>
+              <p class="order-saving">Экономия 90 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_standard_3" data-umami-event="pricing_plan_click" aria-describedby="total-standard-3">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=standard&amp;months=3" data-umami-event="pricing_plan_click" aria-describedby="total-standard-3">Начать на сайте</a>
+            </div>
+            <div data-term="6">
+              <div class="order-total" id="total-standard-6"><span>Стандарт · 6 мес.</span><b data-total>1 194 ₽</b></div>
+              <p class="order-saving">Экономия 300 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_standard_6" data-umami-event="pricing_plan_click" aria-describedby="total-standard-6">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=standard&amp;months=6" data-umami-event="pricing_plan_click" aria-describedby="total-standard-6">Начать на сайте</a>
+            </div>
+            <div data-term="12">
+              <div class="order-total" id="total-standard-12"><span>Стандарт · 12 мес.</span><b data-total>2 028 ₽</b></div>
+              <p class="order-saving">Экономия 960 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_standard_12" data-umami-event="pricing_plan_click" aria-describedby="total-standard-12">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=standard&amp;months=12" data-umami-event="pricing_plan_click" aria-describedby="total-standard-12">Начать на сайте</a>
+            </div>
+          </div>
         </article>
-        <article class="plan" data-prices="349,309,279,239">
-          <div><div class="plan-top"><h3>Про</h3></div><p class="plan-desc">Для активного использования на нескольких устройствах.</p></div>
-          <div class="plan-price"><b data-price>349 ₽</b><span>/мес</span></div>
-          <p class="plan-total" data-total>за 1 месяц</p>
-          <dl class="plan-specs">
-            <div><dt>Трафик</dt><dd>1000 ГБ в месяц</dd></div>
-            <div><dt>Белые списки</dt><dd>30 ГБ в месяц</dd></div>
-            <div><dt>Скорость</dt><dd>до 200 Мбит/⁠с</dd></div>
-            <div><dt>Устройства</dt><dd>6</dd></div>
-          </dl>
-          <span></span>
-          <a class="btn btn-quiet" href="https://t.me/GetRavenBot?start=ru_plan_pro" data-umami-event="pricing_plan_click">Выбрать Про</a>
+        <article class="plan" data-plan="pro">
+          <div class="plan-card">
+            <input type="radio" name="plan" value="pro" aria-labelledby="name-pro price-pro info-pro">
+            <div class="plan-top"><h3 id="name-pro">Про</h3></div>
+            <p class="plan-desc">Для активного использования на нескольких устройствах.</p>
+            <div class="plan-price" id="price-pro"><b data-term="1" data-price>349 ₽</b><b data-term="3" data-price>309 ₽</b><b data-term="6" data-price>279 ₽</b><b data-term="12" data-price>239 ₽</b><span>/ мес</span></div>
+            <dl class="plan-specs">
+              <div><dt>Трафик</dt><dd>1 000 ГБ в месяц</dd></div>
+              <div><dt>Белые списки</dt><dd>30 ГБ в месяц</dd></div>
+              <div><dt>Скорость</dt><dd>до 200 Мбит/⁠с</dd></div>
+              <div><dt>Устройства</dt><dd>6</dd></div>
+            </dl>
+            <p class="plan-info" id="info-pro">6 устройств · до 200 Мбит/⁠с<br>VPN 1 000 ГБ · Белые списки 30 ГБ<span class="plan-unit"> / мес</span></p>
+          </div>
+          <div class="plan-order" aria-live="polite">
+            <div data-term="1">
+              <div class="order-total" id="total-pro-1"><span>Про · 1 мес.</span><b data-total>349 ₽</b></div>
+
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_pro_1" data-umami-event="pricing_plan_click" aria-describedby="total-pro-1">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=pro&amp;months=1" data-umami-event="pricing_plan_click" aria-describedby="total-pro-1">Начать на сайте</a>
+            </div>
+            <div data-term="3">
+              <div class="order-total" id="total-pro-3"><span>Про · 3 мес.</span><b data-total>927 ₽</b></div>
+              <p class="order-saving">Экономия 120 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_pro_3" data-umami-event="pricing_plan_click" aria-describedby="total-pro-3">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=pro&amp;months=3" data-umami-event="pricing_plan_click" aria-describedby="total-pro-3">Начать на сайте</a>
+            </div>
+            <div data-term="6">
+              <div class="order-total" id="total-pro-6"><span>Про · 6 мес.</span><b data-total>1 674 ₽</b></div>
+              <p class="order-saving">Экономия 420 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_pro_6" data-umami-event="pricing_plan_click" aria-describedby="total-pro-6">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=pro&amp;months=6" data-umami-event="pricing_plan_click" aria-describedby="total-pro-6">Начать на сайте</a>
+            </div>
+            <div data-term="12">
+              <div class="order-total" id="total-pro-12"><span>Про · 12 мес.</span><b data-total>2 868 ₽</b></div>
+              <p class="order-saving">Экономия 1 320 ₽ за весь срок</p>
+              <a class="btn btn-primary" href="https://t.me/GetRavenBot?start=ru_plan_pro_12" data-umami-event="pricing_plan_click" aria-describedby="total-pro-12">Начать в Telegram</a>
+              <a class="btn btn-quiet" href="/app/?plan=pro&amp;months=12" data-umami-event="pricing_plan_click" aria-describedby="total-pro-12">Начать на сайте</a>
+            </div>
+          </div>
         </article>
       </div>
       <div class="trial">
@@ -196,7 +278,7 @@
 
 
   <section class="section"><div class="wrap">
-    <div class="section-head"><h2>Что входит в каждый тариф</h2><p>Трафик обновляется каждый месяц. Срок оплаты не меняет месячные лимиты.</p></div>
+    <div class="section-head"><h2>Что входит в каждый тариф</h2></div>
     <div class="table-wrap" role="region" aria-label="Сравнение тарифов" tabindex="0"><table><thead><tr><th scope="col">Параметр</th><th scope="col">Пробный</th><th scope="col">Старт</th><th scope="col">Стандарт</th><th scope="col">Про</th></tr></thead>
     <tbody><tr><th scope="row">Цена за 1 месяц</th><td>0 ₽ / 3 дня</td><td>149 ₽</td><td>249 ₽</td><td>349 ₽</td></tr><tr><th scope="row">Трафик</th><td>30 ГБ</td><td>250 ГБ</td><td>500 ГБ</td><td>1000 ГБ</td></tr><tr><th scope="row">Белые списки</th><td>2 ГБ</td><td>5 ГБ</td><td>15 ГБ</td><td>30 ГБ</td></tr><tr><th scope="row">Скорость</th><td>до 50 Мбит/⁠с</td><td>до 50 Мбит/⁠с</td><td>до 100 Мбит/⁠с</td><td>до 200 Мбит/⁠с</td></tr><tr><th scope="row">Устройства</th><td>6</td><td>2</td><td>4</td><td>6</td></tr><tr><th scope="row">Срок</th><td>3 дня</td><td>месяц</td><td>месяц</td><td>месяц</td></tr></tbody></table></div>
   </div></section>
@@ -217,7 +299,7 @@
         </details>
         <details class="faq-item" data-umami-event="faq_open">
           <summary><span>Что делать при двойном списании?</span><svg class="summary-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <p>Напишите в поддержку. Укажите способ оплаты, время платежа и приложите скриншот с закрытыми платёжными реквизитами.</p>
+          <p>Напишите <a href="/support/" data-umami-event="support_click">в поддержку</a>. Укажите способ оплаты, время платежа и приложите скриншот с закрытыми платёжными реквизитами.</p>
         </details>
       </div></div></section>
   </main>
