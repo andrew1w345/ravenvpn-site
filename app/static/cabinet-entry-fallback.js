@@ -1,1 +1,1 @@
-import"./fallback-A1wJVfZX.js";async function e(){return!1}async function t(e){throw Error(`error_ingress_unavailable`)}export{e as available,t as sendError};
+import{r as e,t}from"./fallback-huVT2BHq.js";async function n(){if(!t)return!1;try{let n=await e(t)(`GET`,`/me`,void 0,{},12600);return n.status===401||n.status===200}catch{return!1}}async function r(n){if(!t||(await e(t)(`POST`,`/errors`,n,{"Content-Type":`application/json`,"X-Raven-App":`1`},12600)).status!==202)throw Error(`error_ingress_unavailable`)}export{n as available,r as sendError};

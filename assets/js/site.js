@@ -203,7 +203,7 @@
   const keyAllowed = () => hasWebGL && motionOk() && !weakDevice();
   const loadKey = async () => {
     if (keyLoaded) return; keyLoaded = true;
-    const { mountKey } = await import("./key-3d.js");
+    const { mountKey } = await import(`./key-3d.js?v=${keyStage.dataset.keyVersion}`);
     keyApi = mountKey(keyStage);
     syncKey();
   };
